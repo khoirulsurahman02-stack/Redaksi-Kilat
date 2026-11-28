@@ -1,0 +1,3517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REDAKSI KILAT: CEK SURAT! — Inspektor Tata Naskah Kantor</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & GLOBAL RESET (EDITORIAL OFFICE DESK THEME)
+       ========================================================================= */
+    :root {
+      --navy: #1B365D;
+      --navy-dark: #112440;
+      --navy-light: #2B4F82;
+      --wood: #78350F;
+      --wood-dark: #451A03;
+      --cream: #F5EFE6;
+      --cream-deep: #EAE0D2;
+      --paper: #FFFDF9;
+      --acc: #15803D;
+      --acc-light: #DCFCE7;
+      --rev: #DC2626;
+      --rev-light: #FEE2E2;
+      --highlight: #FACC15;
+      --highlight-soft: rgba(250, 204, 21, 0.24);
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #D6CCC2;
+      --shadow-sm: 0 2px 6px rgba(27, 54, 93, 0.08);
+      --shadow-md: 0 10px 26px rgba(27, 54, 93, 0.14);
+      --shadow-lg: 0 18px 44px rgba(17, 36, 64, 0.24);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-ui: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-letter: Georgia, 'Times New Roman', Times, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: var(--font-ui);
+      background: radial-gradient(circle at top, #2B4F82 0%, #1B365D 55%, #112440 100%);
+      color: var(--text);
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* =========================================================================
+       2. MAIN RESPONSIVE STAGE (16:9 DESKTOP + FLUID MOBILE)
+       ========================================================================= */
+    #game-app {
+      position: relative;
+      width: 100%;
+      max-width: 1240px;
+      min-height: 698px;
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      margin: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 820px) {
+      #game-app {
+        margin: 0;
+        border-radius: 0;
+        min-height: 100vh;
+      }
+    }
+
+    /* Global Audio & Fullscreen Floating Controls */
+    .global-controls {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      z-index: 70;
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      background: rgba(27, 54, 93, 0.92);
+      color: #FFFFFF;
+      font-size: 17px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .icon-circle-btn:hover {
+      transform: scale(1.08);
+      background: var(--wood);
+    }
+
+    /* Scene Transition */
+    .scene {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      width: 100%;
+      min-height: 698px;
+      position: relative;
+      animation: fadeInScene 0.26s ease;
+    }
+    .scene.active { display: flex; }
+
+    @keyframes fadeInScene {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       3. BUTTONS, BADGES, CARDS & TOAST
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 800;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      user-select: none;
+    }
+    .btn:active:not(:disabled) { transform: translateY(2px) scale(0.98); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-navy {
+      background: linear-gradient(180deg, #2B4F82 0%, #1B365D 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #112440, var(--shadow-sm);
+    }
+    .btn-navy:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #FDE047 0%, #FACC15 100%);
+      color: var(--navy-dark);
+      box-shadow: 0 4px 0 #CA8A04, var(--shadow-sm);
+    }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.04); transform: translateY(-1px); }
+
+    .btn-wood {
+      background: linear-gradient(180deg, #92400E 0%, #78350F 100%);
+      color: #FFFBEB;
+      box-shadow: 0 4px 0 #451A03, var(--shadow-sm);
+    }
+    .btn-wood:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .btn-acc {
+      background: linear-gradient(180deg, #16A34A 0%, #15803D 100%);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #14532D, var(--shadow-sm);
+    }
+    .btn-acc:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .btn-rev {
+      background: linear-gradient(180deg, #EF4444 0%, #DC2626 100%);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #991B1B, var(--shadow-sm);
+    }
+    .btn-rev:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 2px solid var(--border);
+      box-shadow: 0 3px 0 #CBD5E1;
+    }
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: #FFFDF9;
+      transform: translateY(-1px);
+    }
+
+    .btn-sm { padding: 8px 14px; font-size: 13px; }
+    .btn-lg { padding: 14px 32px; font-size: 16.5px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .badge-navy { background: var(--navy); color: #FFFFFF; }
+    .badge-wood { background: #FEF3C7; color: var(--wood); border: 1px solid #F59E0B; }
+    .badge-acc { background: var(--acc-light); color: var(--acc); }
+    .badge-rev { background: var(--rev-light); color: var(--rev); }
+    .badge-gold { background: #FEF9C3; color: #854D0E; border: 1px solid #EAB308; }
+
+    .card {
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+    }
+
+    /* Non-blocking Toast Banner */
+    #toast-box {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120px);
+      z-index: 200;
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      border: 2px solid var(--highlight);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 92vw;
+      text-align: center;
+    }
+    #toast-box.show { transform: translateX(-50%) translateY(0); }
+
+    /* =========================================================================
+       4. SCENE 1: TITLE SCREEN (COVER MEJA REDAKSI)
+       ========================================================================= */
+    #scene-title {
+      background:
+        repeating-linear-gradient(90deg, rgba(120, 53, 15, 0.08) 0px, rgba(120, 53, 15, 0.08) 2px, transparent 2px, transparent 48px),
+        linear-gradient(155deg, #5C280B 0%, #78350F 36%, #1B365D 100%);
+      color: #FFFFFF;
+      padding: 32px 24px 20px;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .title-desk-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.24;
+    }
+
+    .title-hero {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .title-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .title-pill {
+      background: rgba(255, 253, 249, 0.14);
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #FEF08A;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+
+    .title-stamp-showcase {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 4px 0;
+    }
+
+    .cover-stamp {
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: 2px;
+      padding: 6px 16px;
+      border-radius: 8px;
+      border: 3.5px solid;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .cover-stamp.acc {
+      color: #86EFAC;
+      border-color: #4ADE80;
+      background: rgba(21, 128, 61, 0.35);
+      transform: rotate(-6deg);
+    }
+    .cover-stamp.rev {
+      color: #FCA5A5;
+      border-color: #F87171;
+      background: rgba(220, 38, 38, 0.35);
+      transform: rotate(5deg);
+    }
+
+    .title-main {
+      font-size: clamp(34px, 5.8vw, 62px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.8px;
+      color: #FFFDF9;
+      text-shadow: 0 5px 0 rgba(17, 36, 64, 0.8), 0 14px 28px rgba(0, 0, 0, 0.38);
+    }
+    .title-main .accent { color: var(--highlight); }
+
+    .title-sub {
+      font-size: clamp(16px, 2.2vw, 21px);
+      font-weight: 700;
+      color: #F5EFE6;
+    }
+
+    .title-desc {
+      font-size: 14.5px;
+      color: #E2E8F0;
+      max-width: 640px;
+      line-height: 1.55;
+    }
+
+    .title-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .title-footer {
+      position: relative;
+      z-index: 2;
+      font-size: 13px;
+      color: #F5EFE6;
+      background: rgba(17, 36, 64, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 20px;
+      border-radius: 999px;
+    }
+
+    /* =========================================================================
+       5. SCENE 2: ONBOARDING & BRIEFING (SPLIT-SCREEN + LIVE ID CARD)
+       ========================================================================= */
+    #scene-briefing {
+      background: linear-gradient(135deg, #F5EFE6 0%, #EAE0D2 100%);
+      padding: 22px 26px;
+    }
+
+    .briefing-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-right: 98px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .briefing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      flex: 1;
+      align-items: stretch;
+    }
+    @media (max-width: 840px) {
+      .briefing-grid { grid-template-columns: 1fr; }
+      #scene-briefing { padding: 16px; }
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 7px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--paper);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .text-input:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 4px rgba(27, 54, 93, 0.14);
+    }
+
+    .avatar-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .avatar-option {
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--paper);
+      transition: all 0.18s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .avatar-option:hover { border-color: var(--navy-light); background: #EFF6FF; }
+    .avatar-option.selected {
+      border-color: var(--navy);
+      background: #DBEAFE;
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.16);
+    }
+    .avatar-option svg { width: 48px; height: 48px; flex-shrink: 0; }
+
+    /* Live QC Staff ID Card Preview */
+    .id-card-preview {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #1B365D 0%, #2B4F82 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 2px solid #FACC15;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .id-card-preview::after {
+      content: 'QC PASS';
+      position: absolute;
+      right: -12px;
+      bottom: 8px;
+      font-size: 32px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.08);
+      transform: rotate(-12deg);
+      pointer-events: none;
+    }
+    .id-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      padding-bottom: 7px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      color: #FEF08A;
+    }
+    .id-card-body {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .id-card-photo {
+      width: 62px;
+      height: 62px;
+      border-radius: 10px;
+      background: #FFFDF9;
+      border: 2px solid #FACC15;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .id-card-photo svg { width: 100%; height: 100%; }
+
+    .briefing-npc-panel {
+      background: linear-gradient(160deg, #1B365D 0%, #112440 100%);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-color: var(--navy-dark);
+    }
+
+    .npc-stage {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 18px 0;
+    }
+    @media (max-width: 540px) { .npc-stage { flex-direction: column; text-align: center; } }
+
+    .npc-portrait {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background: #F5EFE6;
+      border: 4px solid var(--highlight);
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-md);
+    }
+    .npc-portrait svg { width: 100%; height: 100%; }
+
+    .speech-bubble {
+      background: var(--paper);
+      color: var(--text);
+      padding: 18px 20px;
+      border-radius: 18px;
+      position: relative;
+      box-shadow: var(--shadow-md);
+      font-size: 15px;
+      line-height: 1.58;
+    }
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      left: -11px;
+      top: 34px;
+      border-width: 10px 12px 10px 0;
+      border-style: solid;
+      border-color: transparent var(--paper) transparent transparent;
+    }
+    @media (max-width: 540px) { .speech-bubble::before { display: none; } }
+
+    .npc-name-tag {
+      display: inline-block;
+      background: var(--wood);
+      color: #FEF3C7;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* =========================================================================
+       6. SCENE 3: KALENDER KERJA (PETA 4 HARI)
+       ========================================================================= */
+    .topbar {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 11px 112px 11px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .player-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px 14px 4px 5px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.4);
+    }
+    .player-chip-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--cream);
+      overflow: hidden;
+    }
+    .player-chip-avatar svg { width: 100%; height: 100%; }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .calendar-stage {
+      flex: 1;
+      padding: 22px 26px 18px;
+      background: linear-gradient(180deg, #F5EFE6 0%, #E7DBC9 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin: auto 0;
+    }
+    @media (max-width: 960px) { .calendar-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .calendar-grid { grid-template-columns: 1fr; } }
+
+    .day-card {
+      background: var(--paper);
+      border-radius: var(--radius-md);
+      border: 2.5px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .day-card.unlocked { border-color: var(--navy); cursor: pointer; }
+    .day-card.unlocked:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .day-card.completed { border-color: var(--acc); }
+    .day-card.boss.unlocked { border-color: var(--rev); }
+    .day-card.locked { opacity: 0.65; filter: grayscale(0.5); cursor: not-allowed; }
+
+    .day-card-spiral {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 4px dashed rgba(255, 255, 255, 0.35);
+    }
+    .day-card.completed .day-card-spiral { background: var(--acc); }
+    .day-card.boss .day-card-spiral { background: linear-gradient(90deg, #991B1B, #DC2626); }
+
+    .day-card-body {
+      padding: 16px 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      flex: 1;
+    }
+    .day-card-icon { font-size: 36px; margin: 2px 0; }
+    .day-card-title { font-size: 15.5px; font-weight: 800; color: var(--navy); }
+    .day-card-meta { font-size: 12px; font-weight: 700; color: var(--wood); }
+    .day-card-desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; flex: 1; }
+    .day-card-stars { font-size: 19px; letter-spacing: 3px; }
+
+    .calendar-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1.5px dashed #C7B8A5;
+    }
+
+    .teacher-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFBEB;
+      border: 2px solid #F59E0B;
+      color: var(--wood);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .teacher-toggle input { width: 16px; height: 16px; accent-color: var(--wood); cursor: pointer; }
+
+    /* =========================================================================
+       7. SCENE 4-7: ARENA MEJA INSPEKSI (SPLIT-SCREEN 35% / 65%)
+       ========================================================================= */
+    #scene-desk {
+      background:
+        repeating-linear-gradient(90deg, rgba(120, 53, 15, 0.04) 0px, rgba(120, 53, 15, 0.04) 3px, transparent 3px, transparent 56px),
+        linear-gradient(180deg, #EBDCC8 0%, #DFCBB0 100%);
+    }
+    #scene-desk.boss-mode {
+      background:
+        repeating-linear-gradient(90deg, rgba(69, 26, 3, 0.14) 0px, rgba(69, 26, 3, 0.14) 3px, transparent 3px, transparent 56px),
+        linear-gradient(160deg, #7C2D12 0%, #451A03 55%, #1E293B 100%);
+    }
+
+    .hud-bar {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 112px 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+    #scene-desk.boss-mode .hud-bar {
+      background: linear-gradient(90deg, #1B365D 0%, #7F1D1D 100%);
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hud-hearts {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 15px;
+      letter-spacing: 2px;
+    }
+
+    .hud-timer {
+      background: var(--navy-dark);
+      border: 2px solid #FACC15;
+      color: #FEF08A;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      min-width: 90px;
+      text-align: center;
+    }
+    .hud-timer.danger {
+      background: var(--rev);
+      border-color: #FCA5A5;
+      color: #FFFFFF;
+      animation: pulseDanger 0.65s infinite;
+    }
+    @keyframes pulseDanger {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .hud-score {
+      background: rgba(250, 204, 21, 0.2);
+      border: 1px solid rgba(250, 204, 21, 0.6);
+      color: #FEF08A;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .combo-pill {
+      background: var(--acc);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Main Desk Workspace Split-Screen */
+    .desk-workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 35% 1fr;
+      gap: 18px;
+      padding: 16px 20px 18px;
+      align-items: start;
+      position: relative;
+    }
+    @media (max-width: 900px) {
+      .desk-workspace {
+        grid-template-columns: 1fr;
+        padding: 12px;
+      }
+    }
+
+    /* Left Panel (35%): Memo + Selection Status + Big Stamps */
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .memo-card {
+      background: #FFFBEB;
+      border: 2px solid #EAB308;
+      border-top: 8px solid var(--wood);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      color: var(--text);
+    }
+    .memo-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--wood);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .memo-list {
+      padding-left: 18px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Boss Courier Truck Bar */
+    .courier-track {
+      background: #1E293B;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #FEF08A;
+      border: 1.5px solid #FACC15;
+    }
+    .courier-road {
+      position: relative;
+      height: 26px;
+      background: #334155;
+      border-radius: 999px;
+      margin-top: 8px;
+      overflow: hidden;
+      border: 1px solid #475569;
+    }
+    .courier-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #16A34A, #FACC15, #DC2626);
+      width: 0%;
+      transition: width 0.5s linear;
+    }
+    .courier-truck-icon {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 18px;
+      left: 8%;
+      transition: left 0.5s linear;
+    }
+
+    .selection-box {
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .selection-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .stamp-dock {
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .stamp-btn-big {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Right Panel (65%): Realistic Office Letter Paper with 7 Clickable Zones */
+    .paper-desk-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .letter-paper {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      background: var(--paper);
+      color: #111827;
+      font-family: var(--font-letter);
+      border: 1px solid #D6CCC2;
+      border-radius: 4px;
+      padding: 24px 32px 28px;
+      box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.08),
+        0 12px 30px rgba(27, 54, 93, 0.18),
+        6px 6px 0 rgba(255, 253, 249, 0.72),
+        7px 7px 0 rgba(120, 53, 15, 0.14);
+      font-size: 14px;
+      line-height: 1.55;
+      overflow: hidden;
+    }
+    @media (max-width: 600px) {
+      .letter-paper { padding: 16px 14px 20px; font-size: 13px; }
+    }
+
+    .letter-paper.slide-in {
+      animation: paperSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes paperSlideIn {
+      from { opacity: 0; transform: translateX(48px) rotate(1.5deg); }
+      to { opacity: 1; transform: translateX(0) rotate(0deg); }
+    }
+
+    /* 7 Clickable Inspection Zones */
+    .inspect-zone {
+      position: relative;
+      padding: 6px 9px;
+      margin: 3px -9px;
+      border: 2px solid transparent;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .inspect-zone:hover {
+      background: var(--highlight-soft);
+      border-color: rgba(234, 179, 8, 0.75);
+    }
+    .inspect-zone::after {
+      content: attr(data-zlabel);
+      position: absolute;
+      top: -10px;
+      right: 8px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-family: var(--font-ui);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s;
+    }
+    .inspect-zone:hover::after { opacity: 0.92; }
+
+    .inspect-zone.marked {
+      background: rgba(220, 38, 38, 0.11);
+      border: 2.5px dashed var(--rev);
+    }
+    .inspect-zone.marked::after {
+      content: '✕ DITANDAI';
+      background: var(--rev);
+      color: #FFFFFF;
+      opacity: 1;
+    }
+
+    /* Letter Typography & Structure */
+    .kop-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 3.5px double #1B365D;
+      padding-bottom: 8px;
+      text-align: center;
+    }
+    .kop-text { flex: 1; }
+    .kop-company {
+      font-family: var(--font-ui);
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #1B365D;
+    }
+    .kop-addr {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .z-tanggal { margin-top: 8px; }
+    .z-nomor table { border-collapse: collapse; width: 100%; }
+    .z-nomor td { padding: 1px 4px 1px 0; vertical-align: top; }
+    .z-nomor td.lbl { width: 82px; }
+    .z-nomor td.col { width: 12px; }
+
+    .z-alamat { margin-top: 6px; }
+    .z-salam { margin-top: 6px; }
+    .z-isi p { margin-bottom: 8px; text-align: justify; }
+    .z-isi p:last-child { margin-bottom: 0; }
+
+    .z-ttd {
+      margin-top: 10px;
+      display: flex;
+    }
+    .ttd-inner {
+      min-width: 215px;
+      text-align: left;
+    }
+    .ttd-sign-space {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      font-family: 'Brush Script MT', cursive;
+      font-size: 24px;
+      color: #1B365D;
+      opacity: 0.72;
+    }
+
+    /* Dynamic Letter Forms (Full Block, Block, Semi Block, & Deliberate Errors) */
+    .letter-paper.layout-block .z-tanggal { text-align: right; }
+    .letter-paper.layout-block .z-ttd { justify-content: flex-end; }
+    .letter-paper.layout-block .z-isi p { text-indent: 0; }
+
+    .letter-paper.layout-full-block .z-tanggal { text-align: left; }
+    .letter-paper.layout-full-block .z-ttd { justify-content: flex-start; }
+    .letter-paper.layout-full-block .z-isi p { text-indent: 0; }
+
+    .letter-paper.layout-semi-block .z-tanggal { text-align: right; }
+    .letter-paper.layout-semi-block .z-ttd { justify-content: flex-end; }
+    .letter-paper.layout-semi-block .z-isi p { text-indent: 2.4em; }
+
+    /* Special deliberate error for Day 4 Letter 3: Full Block requested, but isi is indented */
+    .letter-paper.layout-full-block-bad-indent .z-tanggal { text-align: left; }
+    .letter-paper.layout-full-block-bad-indent .z-ttd { justify-content: flex-start; }
+    .letter-paper.layout-full-block-bad-indent .z-isi p { text-indent: 2.6em; }
+
+    /* Ink Stamp Slam Animation on Letter Paper */
+    .paper-ink-stamp {
+      position: absolute;
+      top: 44%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(2.6) rotate(-14deg);
+      opacity: 0;
+      pointer-events: none;
+      font-family: var(--font-ui);
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: 5px;
+      padding: 10px 28px;
+      border-radius: 12px;
+      border: 7px solid;
+      text-transform: uppercase;
+      z-index: 20;
+    }
+    .paper-ink-stamp.acc {
+      color: rgba(21, 128, 61, 0.88);
+      border-color: rgba(21, 128, 61, 0.88);
+      background: rgba(220, 252, 231, 0.72);
+    }
+    .paper-ink-stamp.rev {
+      color: rgba(220, 38, 38, 0.9);
+      border-color: rgba(220, 38, 38, 0.9);
+      background: rgba(254, 226, 226, 0.72);
+    }
+    .paper-ink-stamp.slam {
+      animation: stampSlam 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes stampSlam {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(2.8) rotate(-20deg); }
+      70% { opacity: 1; transform: translate(-50%, -50%) scale(0.92) rotate(-12deg); }
+      100% { opacity: 0.95; transform: translate(-50%, -50%) scale(1) rotate(-13deg); }
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .shake { animation: shakeX 0.38s ease; }
+
+    /* =========================================================================
+       8. CATATAN PAK HENDRA FEEDBACK DRAWER (AUTO-PAUSE AFTER STAMPING)
+       ========================================================================= */
+    .note-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 36, 64, 0.48);
+      z-index: 95;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 18px;
+    }
+    .note-overlay.active { display: flex; }
+
+    .note-card {
+      width: 100%;
+      max-width: 780px;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      border: 3px solid var(--navy);
+      box-shadow: var(--shadow-lg);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      animation: slideUpNote 0.25s ease;
+    }
+    .note-card.is-ok { border-color: var(--acc); background: #F0FDF4; }
+    .note-card.is-bad { border-color: var(--rev); background: #FEF2F2; }
+
+    @keyframes slideUpNote {
+      from { opacity: 0; transform: translateY(34px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 640px) {
+      .note-card { flex-direction: column; text-align: center; }
+    }
+
+    .note-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 3px solid var(--navy);
+      background: var(--cream);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .note-avatar svg { width: 100%; height: 100%; }
+
+    /* =========================================================================
+       9. MODALS: SCENE 8 (REKAP), PAUSE & SCENE 10 (BUKU PEDOMAN 4 TAB)
+       ========================================================================= */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 36, 64, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 110;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .overlay.active {
+      display: flex;
+      animation: fadeInScene 0.22s ease;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 740px;
+      max-height: 90vh;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #FFFFFF;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: var(--rev); }
+
+    .modal-tabs {
+      display: flex;
+      background: var(--cream);
+      border-bottom: 1.5px solid var(--border);
+      overflow-x: auto;
+    }
+    .modal-tab-btn {
+      flex: 1;
+      padding: 12px 14px;
+      border: none;
+      background: transparent;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+    }
+    .modal-tab-btn.active {
+      background: #FFFFFF;
+      color: var(--navy);
+      border-bottom-color: var(--wood);
+    }
+
+    .modal-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* Pedoman Tables & Diagrams */
+    .eyd-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 13px;
+    }
+    .eyd-table th, .eyd-table td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .eyd-table th { background: var(--navy); color: #FFFFFF; }
+    .eyd-table td.bad { background: #FEF2F2; color: #991B1B; }
+    .eyd-table td.good { background: #F0FDF4; color: #166534; font-weight: 700; }
+
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 12px 0;
+    }
+    @media (max-width: 600px) { .diagram-grid { grid-template-columns: 1fr; } }
+
+    .diagram-card {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .diagram-card h5 { color: var(--navy); margin-top: 8px; font-size: 13.5px; }
+    .diagram-card p { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+    /* Scene 8 Result Stars & Stats */
+    .result-stars { font-size: 42px; letter-spacing: 8px; margin: 6px 0; }
+    .star-pop {
+      display: inline-block;
+      animation: starBounce 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    @keyframes starBounce {
+      0% { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.25); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .result-stats-box {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      text-align: left;
+    }
+    .result-stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      font-size: 13.5px;
+      border-bottom: 1px dashed #CBD5E1;
+    }
+    .result-stat-row:last-child { border-bottom: none; }
+
+    .key-note-box {
+      background: #FFFBEB;
+      border: 1.5px solid #F59E0B;
+      color: #78350F;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13px;
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    /* =========================================================================
+       10. SCENE 9: VICTORY & SERTIFIKAT DIGITAL + PRINT CSS
+       ========================================================================= */
+    #scene-victory {
+      background: linear-gradient(145deg, #112440 0%, #1B365D 55%, #78350F 100%);
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #confetti-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .victory-container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 840px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .certificate-card {
+      width: 100%;
+      background: var(--paper);
+      border: 9px double var(--navy);
+      outline: 3px solid var(--highlight);
+      outline-offset: -16px;
+      border-radius: var(--radius-md);
+      padding: 30px 36px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .cert-ribbon {
+      display: inline-block;
+      background: linear-gradient(90deg, #B45309, #FACC15, #B45309);
+      color: #112440;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 6px 22px;
+      border-radius: 999px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .cert-title {
+      font-size: clamp(21px, 3vw, 29px);
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: 0.6px;
+    }
+
+    .cert-player-name {
+      font-family: var(--font-letter);
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      color: var(--wood);
+      margin: 10px 0 6px;
+      border-bottom: 3px solid var(--navy);
+      display: inline-block;
+      padding: 0 24px 4px;
+    }
+
+    .cert-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+    @media (max-width: 680px) { .cert-metrics { grid-template-columns: repeat(2, 1fr); } }
+
+    .cert-metric-box {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .cert-metric-box .m-label { font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .cert-metric-box .m-val { font-size: 18px; font-weight: 900; color: var(--navy); margin-top: 3px; }
+
+    .cert-footer-sig {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1.5px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    .victory-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    /* Dedicated Print Stylesheet: Print ONLY the Certificate Cleanly */
+    @media print {
+      body { background: #FFFFFF !important; }
+      #game-app { box-shadow: none !important; margin: 0 !important; max-width: 100% !important; min-height: auto !important; }
+      .global-controls, .victory-actions, #confetti-canvas, .victory-npc-banner, #toast-box, .overlay, .note-overlay { display: none !important; }
+      #scene-victory { background: #FFFFFF !important; padding: 0 !important; min-height: auto !important; }
+      .certificate-card { box-shadow: none !important; border: 8px double #1B365D !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Non-Blocking Toast Notification -->
+  <div id="toast-box" role="status" aria-live="polite"></div>
+
+  <div id="game-app">
+    <!-- Global Audio & Fullscreen Buttons -->
+    <div class="global-controls">
+      <button id="btn-audio-global" class="icon-circle-btn" title="Suara Hidup/Mati" aria-label="Toggle Audio">🔊</button>
+      <button id="btn-fullscreen" class="icon-circle-btn" title="Layar Penuh" aria-label="Toggle Fullscreen">⛶</button>
+    </div>
+
+    <!-- =======================================================================
+         SCENE 1: TITLE SCREEN / COVER
+         ======================================================================= -->
+    <section id="scene-title" class="scene active">
+      <!-- Inline SVG Editorial Desk Background Art -->
+      <svg class="title-desk-art" viewBox="0 0 1200 698" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <!-- Left tilted letter -->
+        <g transform="translate(80,120) rotate(-10)">
+          <rect width="230" height="310" rx="8" fill="#FFFDF9"/>
+          <rect x="24" y="26" width="182" height="14" rx="4" fill="#1B365D"/>
+          <rect x="24" y="54" width="120" height="8" rx="3" fill="#94A3B8"/>
+          <rect x="24" y="84" width="182" height="8" rx="3" fill="#CBD5E1"/>
+          <rect x="24" y="102" width="160" height="8" rx="3" fill="#CBD5E1"/>
+          <rect x="24" y="120" width="174" height="8" rx="3" fill="#CBD5E1"/>
+          <rect x="45" y="185" width="140" height="44" rx="6" fill="none" stroke="#15803D" stroke-width="5"/>
+        </g>
+        <!-- Right magnifying glass & letter -->
+        <g transform="translate(910,145) rotate(8)">
+          <rect width="230" height="300" rx="8" fill="#FFFDF9"/>
+          <rect x="24" y="28" width="182" height="12" rx="3" fill="#78350F"/>
+          <rect x="24" y="64" width="176" height="8" rx="3" fill="#CBD5E1"/>
+          <rect x="24" y="84" width="145" height="8" rx="3" fill="#CBD5E1"/>
+          <rect x="42" y="150" width="145" height="46" rx="6" fill="none" stroke="#DC2626" stroke-width="5"/>
+        </g>
+        <g transform="translate(860,390)">
+          <circle cx="95" cy="95" r="64" fill="rgba(250,204,21,0.35)" stroke="#FACC15" stroke-width="14"/>
+          <line x1="142" y1="142" x2="215" y2="215" stroke="#FACC15" stroke-width="20" stroke-linecap="round"/>
+        </g>
+      </svg>
+
+      <div class="title-hero">
+        <div class="title-top-row">
+          <div class="title-pill">Gim Edukasi MPLB Fase E • Kelas X SMK</div>
+          <div class="title-pill" id="title-highscore-pill" style="display:none;">🏆 Rekor Tertinggi: 0</div>
+        </div>
+
+        <div class="title-stamp-showcase">
+          <span class="cover-stamp acc">✓ ACC</span>
+          <span style="font-size:34px;">🔍📄</span>
+          <span class="cover-stamp rev">✕ REVISI</span>
+        </div>
+
+        <h1 class="title-main">
+          REDAKSI KILAT: <span class="accent">CEK SURAT!</span>
+        </h1>
+        <p class="title-sub">Inspektor Tata Naskah Kantor • MPLB Kelas X</p>
+        <p class="title-desc">
+          Periksa draf surat resmi &amp; niaga sebelum ditandatangani direksi. Temukan kesalahan struktur, kaidah EYD V, bentuk surat, dan bahasa bisnis lalu cap <strong>ACC</strong> atau <strong>REVISI</strong>!
+        </p>
+
+        <div class="title-actions">
+          <button class="btn btn-gold btn-lg" onclick="App.goToScene('scene-briefing')">▶ MULAI TUGAS</button>
+          <button class="btn btn-navy btn-lg" onclick="App.openPedoman('tab-pedoman')">📖 BUKU PEDOMAN</button>
+          <button class="btn btn-outline btn-lg" onclick="App.openPedoman('tab-howto')">❓ CARA MAIN</button>
+        </div>
+      </div>
+
+      <div class="title-footer">
+        Karya <strong>Ahmad Suud</strong> • SMKS Darul Hikmah Sumbermanjing
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCENE 2: ONBOARDING & BRIEFING (PAK HENDRA + LIVE ID CARD)
+         ======================================================================= -->
+    <section id="scene-briefing" class="scene">
+      <div class="briefing-header">
+        <div>
+          <span class="badge badge-wood">DIVISI QUALITY CONTROL KORESPONDENSI</span>
+          <h2 style="color:var(--navy); font-size:24px; margin-top:4px;">Registrasi Inspektor Redaksi</h2>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="App.goToScene('scene-title')">← Kembali ke Cover</button>
+      </div>
+
+      <div class="briefing-grid">
+        <!-- Left: Input Name, Avatar & Live ID Card -->
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <h3 style="color:var(--navy); font-size:18px;">Kartu Identitas Staf QC</h3>
+            <p style="font-size:13px; color:var(--muted); margin-top:3px;">
+              Lengkapi namamu untuk dicetak pada ID Card dan Sertifikat Inspektor Tata Naskah Digital.
+            </p>
+
+            <div style="margin-top:14px;">
+              <label class="form-label" for="input-player-name">Nama Inspektor Redaksi:</label>
+              <input type="text" id="input-player-name" class="text-input" maxlength="28" placeholder="Contoh: Nabila Putri" />
+            </div>
+
+            <div style="margin-top:14px;">
+              <span class="form-label">Pilih Avatar Staf:</span>
+              <div class="avatar-selector">
+                <div class="avatar-option selected" id="opt-avatar-male" onclick="App.selectAvatar('male')">
+                  <div id="avatar-preview-male"></div>
+                  <div style="text-align:left;">
+                    <div style="font-weight:800; color:var(--navy); font-size:14px;">Staf Pria</div>
+                    <div style="font-size:11px; color:var(--muted);">Inspektor QC</div>
+                  </div>
+                </div>
+                <div class="avatar-option" id="opt-avatar-female" onclick="App.selectAvatar('female')">
+                  <div id="avatar-preview-female"></div>
+                  <div style="text-align:left;">
+                    <div style="font-weight:800; color:var(--navy); font-size:14px;">Staf Wanita</div>
+                    <div style="font-size:11px; color:var(--muted);">Inspektor QC</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live QC ID Card Preview -->
+            <div class="id-card-preview">
+              <div class="id-card-top">
+                <span>🏢 PT NUSANTARA MAJU</span>
+                <span>ID: QC-MPLB-2026</span>
+              </div>
+              <div class="id-card-body">
+                <div class="id-card-photo" id="live-id-photo"></div>
+                <div>
+                  <div style="font-size:10.5px; color:#CBD5E1; text-transform:uppercase; font-weight:700;">Inspektor Tata Naskah</div>
+                  <div id="live-id-name" style="font-size:18px; font-weight:900; color:#FFFFFF; margin:2px 0;">Inspektor Magang</div>
+                  <div style="font-size:11.5px; color:#FEF08A; font-weight:700;">✓ Wewenang Stempel ACC / REVISI</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Pak Hendra Briefing -->
+        <div class="card briefing-npc-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span class="badge badge-gold">📌 BRIEFING PAGI DIREKSI</span>
+            <span style="font-size:13px; color:#FEF08A; font-weight:700;">Ruang Direktur • 08:00 WIB</span>
+          </div>
+
+          <div class="npc-stage">
+            <div class="npc-portrait" id="briefing-hendra-portrait"></div>
+            <div class="speech-bubble">
+              <div class="npc-name-tag">Pak Hendra — Direktur PT Nusantara Maju</div>
+              <p>
+                "Selamat pagi, <strong id="briefing-name-preview">Inspektor Magang</strong>! Mulai hari ini kamu bertugas memeriksa semua draf surat sebelum ditandatangani direksi. Periksa <strong>struktur, ejaan, hingga bentuk suratnya</strong>. Jangan sampai surat salah cetak terkirim ke klien!"
+              </p>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-outline btn-sm" onclick="App.openPedoman('tab-pedoman')">📖 Baca Buku Pedoman</button>
+            <button class="btn btn-gold btn-lg" onclick="App.confirmBriefing()">SIAP, PAK! BUKA KALENDER KERJA →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCENE 3: KALENDER KERJA (PETA 4 HARI)
+         ======================================================================= -->
+    <section id="scene-calendar" class="scene">
+      <div class="topbar">
+        <div class="player-chip">
+          <div class="player-chip-avatar" id="cal-player-avatar"></div>
+          <div>
+            <div id="cal-player-name" style="font-weight:800; font-size:14px;">Inspektor Magang</div>
+            <div style="font-size:11px; color:#FEF08A;">Staf QC Tata Naskah</div>
+          </div>
+        </div>
+
+        <div class="hud-group">
+          <div class="stat-pill">🏆 Skor: <span id="cal-total-score">0</span></div>
+          <div class="stat-pill">⭐ Bintang: <span id="cal-total-stars">0/12</span></div>
+          <button class="btn btn-gold btn-sm" onclick="App.openPedoman('tab-pedoman')">📖 Buku Pedoman</button>
+          <button class="btn btn-outline btn-sm" onclick="App.goToScene('scene-title')">🏠 Cover</button>
+        </div>
+      </div>
+
+      <div class="calendar-stage">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <span class="badge badge-navy">KALENDER TUGAS REDAKSI • 4 HARI KERJA</span>
+            <h2 style="color:var(--navy); font-size:22px; margin-top:4px;">Pilih Hari Kerja untuk Memulai Inspeksi Surat</h2>
+          </div>
+          <button id="btn-cal-cert" class="btn btn-gold btn-sm" style="display:none;" onclick="App.showVictory()">🏆 Lihat Sertifikat Digital</button>
+        </div>
+
+        <div class="calendar-grid">
+          <!-- Hari 1 -->
+          <div class="day-card" id="day-card-1" onclick="App.startDay(1)">
+            <div class="day-card-spiral">
+              <strong style="font-size:13px;">HARI 1</strong>
+              <span style="font-size:11.5px; font-weight:700;">4 Surat • 90 dtk</span>
+            </div>
+            <div class="day-card-body">
+              <div class="day-card-icon">📋</div>
+              <div class="day-card-title">Anatomi &amp; Kelengkapan Surat</div>
+              <div class="day-card-meta">7 Bagian Wajib Surat</div>
+              <p class="day-card-desc">Cek keberadaan Nomor Surat, duplikasi kota pada tanggal, dan kelengkapan nama/jabatan penanda tangan.</p>
+              <div class="day-card-stars" id="day-stars-1">☆☆☆</div>
+              <button class="btn btn-navy btn-sm" id="day-btn-1" style="width:100%;">▶ Mulai Hari 1</button>
+            </div>
+          </div>
+
+          <!-- Hari 2 -->
+          <div class="day-card" id="day-card-2" onclick="App.startDay(2)">
+            <div class="day-card-spiral">
+              <strong style="font-size:13px;">HARI 2</strong>
+              <span style="font-size:11.5px; font-weight:700;">5 Surat • 100 dtk</span>
+            </div>
+            <div class="day-card-body">
+              <div class="day-card-icon">🔍</div>
+              <div class="day-card-title">Detektif EYD, Tanggal &amp; Alamat</div>
+              <div class="day-card-meta">Kaidah EYD V Baku</div>
+              <p class="day-card-desc">Temukan boros kata alamat tujuan, format tanggal angka, singkatan lampiran, dan tanda baca salam penutup.</p>
+              <div class="day-card-stars" id="day-stars-2">☆☆☆</div>
+              <button class="btn btn-navy btn-sm" id="day-btn-2" style="width:100%;">🔒 Terkunci</button>
+            </div>
+          </div>
+
+          <!-- Hari 3 -->
+          <div class="day-card" id="day-card-3" onclick="App.startDay(3)">
+            <div class="day-card-spiral">
+              <strong style="font-size:13px;">HARI 3</strong>
+              <span style="font-size:11.5px; font-weight:700;">4 Surat • 100 dtk</span>
+            </div>
+            <div class="day-card-body">
+              <div class="day-card-icon">📐</div>
+              <div class="day-card-title">Bentuk Surat &amp; Bahasa Bisnis</div>
+              <div class="day-card-meta">Full Block • Block • Semi Block</div>
+              <p class="day-card-desc">Cocokkan tata letak surat dengan Memo Direksi serta pastikan bahasa niaga santun, formal, dan lugas.</p>
+              <div class="day-card-stars" id="day-stars-3">☆☆☆</div>
+              <button class="btn btn-navy btn-sm" id="day-btn-3" style="width:100%;">🔒 Terkunci</button>
+            </div>
+          </div>
+
+          <!-- Hari 4 (BOSS) -->
+          <div class="day-card boss" id="day-card-4" onclick="App.startDay(4)">
+            <div class="day-card-spiral">
+              <strong style="font-size:13px;">🔥 HARI 4 (BOSS)</strong>
+              <span style="font-size:11.5px; font-weight:700;">6 Surat • 90 dtk</span>
+            </div>
+            <div class="day-card-body">
+              <div class="day-card-icon">🚚</div>
+              <div class="day-card-title">Audit Kilat Jelang Kurir!</div>
+              <div class="day-card-meta">Ujian Akhir Tanpa Contekan</div>
+              <p class="day-card-desc">Gabungan jebakan halus struktur, EYD V, bentuk surat &amp; bahasa efektif. Bonus ⚡ Mata Elang jika &lt; 12 detik!</p>
+              <div class="day-card-stars" id="day-stars-4">☆☆☆</div>
+              <button class="btn btn-rev btn-sm" id="day-btn-4" style="width:100%;">🔒 Terkunci</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calendar-footer">
+          <div style="font-size:13px; color:var(--wood); font-weight:600;">
+            💡 Selesaikan Hari 1 hingga Hari 4 untuk meraih <strong>Sertifikat Inspektor Tata Naskah Digital</strong>.
+          </div>
+          <label class="teacher-toggle" title="Buka seluruh hari kerja untuk demonstrasi guru di kelas">
+            <input type="checkbox" id="chk-teacher-mode" onchange="App.toggleTeacherMode(this.checked)" />
+            🎓 Mode Bebas Guru (Buka Semua Hari)
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCENE 4–7: ARENA MEJA INSPEKSI (SPLIT-SCREEN 35% / 65%)
+         ======================================================================= -->
+    <section id="scene-desk" class="scene">
+      <!-- Top HUD -->
+      <div class="hud-bar">
+        <div class="hud-group">
+          <div class="player-chip" style="padding:3px 10px 3px 4px;">
+            <div class="player-chip-avatar" id="hud-avatar" style="width:28px; height:28px;"></div>
+            <span id="hud-name" style="font-weight:800; font-size:13px;">Inspektor</span>
+          </div>
+          <div class="hud-hearts" id="hud-hearts">❤️❤️❤️</div>
+          <div class="hud-timer" id="hud-timer">⏱️ 01:30</div>
+          <span class="badge badge-gold" id="hud-letter-count">Surat 1 / 4</span>
+        </div>
+
+        <div class="hud-group">
+          <div class="hud-score">⭐ <span id="hud-score">0</span></div>
+          <span class="combo-pill" id="hud-combo" style="display:none;">🔥 Kombo x2</span>
+          <button class="btn btn-gold btn-sm" onclick="App.openPedoman('tab-pedoman')">📖 Pedoman</button>
+          <button class="btn btn-outline btn-sm" onclick="App.openPause()">⏸️ Jeda</button>
+        </div>
+      </div>
+
+      <!-- Split-Screen Inspection Desk -->
+      <div class="desk-workspace">
+        <!-- LEFT PANEL (35%): Memo + Selection Status + Big Stamp Buttons -->
+        <aside class="left-panel">
+          <!-- Dynamic Memo / Courier Progress Card -->
+          <div id="desk-memo-container"></div>
+
+          <!-- Selected Zone Status -->
+          <div class="selection-box">
+            <div style="font-size:11.5px; font-weight:800; color:var(--muted); text-transform:uppercase;">
+              Status Penandaan Surat
+            </div>
+            <div class="selection-status-row">
+              <div id="selected-zone-label" style="font-size:13.5px; font-weight:800; color:var(--navy);">
+                Belum ada bagian ditandai
+              </div>
+              <button class="btn btn-outline btn-sm" id="btn-clear-mark" onclick="Desk.clearSelection()" disabled>
+                ↺ Hapus Tanda
+              </button>
+            </div>
+            <div style="font-size:11.5px; color:var(--muted); margin-top:6px; line-height:1.4;">
+              Klik salah satu dari <strong>7 zona pada kertas surat</strong> untuk menandai kesalahan sebelum mengecap REVISI.
+            </div>
+          </div>
+
+          <!-- Big Stamp Buttons -->
+          <div class="stamp-dock">
+            <button class="btn btn-acc stamp-btn-big" id="btn-stamp-acc" onclick="Desk.stamp('ACC')">
+              <span>✓</span> STEMPEL ACC
+            </button>
+            <button class="btn btn-rev stamp-btn-big" id="btn-stamp-rev" onclick="Desk.stamp('REVISI')">
+              <span>✕</span> STEMPEL REVISI
+            </button>
+          </div>
+        </aside>
+
+        <!-- RIGHT PANEL (65%): Realistic Draft Letter Paper with 7 Clickable Zones -->
+        <main class="paper-desk-wrap">
+          <div id="letter-paper" class="letter-paper layout-block">
+            <!-- Animated Ink Stamp Overlay -->
+            <div id="paper-ink-stamp" class="paper-ink-stamp acc">ACC</div>
+
+            <!-- 1. ZONA KOP SURAT -->
+            <div class="inspect-zone z-kop" data-zone="kop" data-zlabel="1. Kop Surat" onclick="Desk.toggleZone('kop')">
+              <div class="kop-box">
+                <svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true">
+                  <rect x="4" y="4" width="56" height="56" rx="12" fill="#1B365D"/>
+                  <path d="M18 44 V20 L32 34 L46 20 V44" fill="none" stroke="#FACC15" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="kop-text">
+                  <div class="kop-company" id="z-kop-company">PT NUSANTARA MAJU</div>
+                  <div class="kop-addr" id="z-kop-addr">
+                    Jl. Soekarno-Hatta No. 88, Malang, Jawa Timur 65141<br />
+                    Telp. (0341) 551234 • Laman: www.nusantaramaju.co.id • Pos-el: surat@nusantaramaju.co.id
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. ZONA TANGGAL SURAT -->
+            <div class="inspect-zone z-tanggal" data-zone="tanggal" data-zlabel="2. Tanggal Surat" onclick="Desk.toggleZone('tanggal')" id="z-tanggal-content"></div>
+
+            <!-- 3. ZONA NOMOR, LAMPIRAN, HAL -->
+            <div class="inspect-zone z-nomor" data-zone="nomor" data-zlabel="3. Nomor / Lampiran / Hal" onclick="Desk.toggleZone('nomor')" id="z-nomor-content"></div>
+
+            <!-- 4. ZONA ALAMAT TUJUAN -->
+            <div class="inspect-zone z-alamat" data-zone="alamat" data-zlabel="4. Alamat Tujuan" onclick="Desk.toggleZone('alamat')" id="z-alamat-content"></div>
+
+            <!-- 5. ZONA SALAM PEMBUKA -->
+            <div class="inspect-zone z-salam" data-zone="salam" data-zlabel="5. Salam Pembuka" onclick="Desk.toggleZone('salam')" id="z-salam-content"></div>
+
+            <!-- 6. ZONA ISI & PENUTUP SURAT -->
+            <div class="inspect-zone z-isi" data-zone="isi" data-zlabel="6. Isi &amp; Penutup Surat" onclick="Desk.toggleZone('isi')" id="z-isi-content"></div>
+
+            <!-- 7. ZONA SALAM PENUTUP & TANDA TANGAN -->
+            <div class="inspect-zone z-ttd" data-zone="ttd" data-zlabel="7. Salam Penutup &amp; TTD" onclick="Desk.toggleZone('ttd')" id="z-ttd-content"></div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCENE 9: VICTORY & SERTIFIKAT DIGITAL
+         ======================================================================= -->
+    <section id="scene-victory" class="scene">
+      <canvas id="confetti-canvas"></canvas>
+
+      <div class="victory-container">
+        <div class="victory-npc-banner" style="display:flex; align-items:center; gap:14px; background:rgba(255,253,249,0.14); border:1.5px solid rgba(250,204,21,0.45); border-radius:16px; padding:12px 18px; color:#FFFFFF; width:100%;">
+          <div class="note-avatar" style="width:54px; height:54px; border-color:#FACC15;" id="victory-hendra-mini"></div>
+          <div style="font-size:14px; line-height:1.45;">
+            <strong style="color:#FEF08A;">Pak Hendra — Direktur PT Nusantara Maju:</strong><br />
+            <span id="victory-quote">"Luar biasa! Berkat ketelitianmu, seluruh surat PT Nusantara Maju rapi, baku, dan siap dikirim tepat waktu!"</span>
+          </div>
+        </div>
+
+        <div class="certificate-card">
+          <div class="cert-ribbon" id="cert-rank-ribbon">S-RANK • REDAKTUR UTAMA</div>
+          <h2 class="cert-title">SERTIFIKAT INSPEKTOR TATA NASKAH DIGITAL</h2>
+          <p style="font-size:13px; color:var(--muted); margin-top:4px;">Diberikan dengan bangga kepada:</p>
+          <div class="cert-player-name" id="cert-player-name">Inspektor Magang</div>
+          <p style="font-size:13.5px; color:var(--text); max-width:620px; margin:6px auto 0;">
+            Atas keberhasilannya menuntaskan seluruh 4 hari tantangan simulasi <strong>REDAKSI KILAT: CEK SURAT!</strong> pada mata pelajaran <strong>Dasar-Dasar MPLB (Fase E / Kelas X SMK)</strong>.
+          </p>
+
+          <div class="cert-metrics">
+            <div class="cert-metric-box">
+              <div class="m-label">Total Skor</div>
+              <div class="m-val" id="cert-score">0</div>
+            </div>
+            <div class="cert-metric-box">
+              <div class="m-label">Total Akurasi</div>
+              <div class="m-val" id="cert-accuracy">0%</div>
+            </div>
+            <div class="cert-metric-box">
+              <div class="m-label">Bintang</div>
+              <div class="m-val" id="cert-stars">0 / 12 ⭐</div>
+            </div>
+            <div class="cert-metric-box">
+              <div class="m-label">Tanggal</div>
+              <div class="m-val" id="cert-date" style="font-size:13.5px; margin-top:6px;">-</div>
+            </div>
+          </div>
+
+          <div class="cert-footer-sig">
+            <div>
+              <strong>SMKS Darul Hikmah Sumbermanjing</strong><br />
+              Program Keahlian Manajemen Perkantoran &amp; Layanan Bisnis
+            </div>
+            <div style="text-align:right;">
+              <strong>Ahmad Suud</strong><br />
+              Guru Pengampu Dasar-Dasar MPLB
+            </div>
+          </div>
+        </div>
+
+        <div class="victory-actions">
+          <button class="btn btn-gold" onclick="window.print()">🖨️ CETAK / SIMPAN PDF</button>
+          <button class="btn btn-navy" onclick="App.goToScene('scene-calendar')">📅 PETA HARI</button>
+          <button class="btn btn-wood" onclick="App.openPedoman('tab-ref')">📚 REFERENSI</button>
+          <button class="btn btn-outline" onclick="App.resetAllProgress()">🔄 MAIN LAGI</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================================
+       CATATAN PAK HENDRA (FEEDBACK PANEL AFTER EACH STAMP — AUTO-PAUSE)
+       ========================================================================= -->
+  <div id="overlay-note" class="note-overlay">
+    <div id="note-card" class="note-card is-ok">
+      <div class="note-avatar" id="note-hendra-avatar"></div>
+      <div style="flex:1;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+          <span class="badge badge-acc" id="note-status-badge">✓ INSPEKSI TEPAT!</span>
+          <span class="badge badge-gold" id="note-bonus-badge" style="display:none;">⚡ MATA ELANG +50</span>
+        </div>
+        <h4 id="note-title" style="color:var(--navy); font-size:16px; margin-bottom:4px;">Catatan Pak Hendra</h4>
+        <p id="note-body" style="font-size:13.5px; line-height:1.5; color:var(--text);"></p>
+      </div>
+      <button class="btn btn-navy" id="btn-note-next" onclick="Desk.nextAfterNote()">SURAT BERIKUTNYA →</button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SCENE 8: REKAP HARIAN / MISI GAGAL MODAL
+       ========================================================================= -->
+  <div id="overlay-result" class="overlay">
+    <div class="modal-box" style="max-width:540px; text-align:center;">
+      <div class="modal-header">
+        <h3 id="res-header-title">HARI 1 TUNTAS!</h3>
+        <span class="badge badge-gold" id="res-day-badge">HARI 1</span>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; justify-content:center; margin-bottom:4px;">
+          <div class="npc-portrait" style="width:88px; height:88px;" id="res-hendra-portrait"></div>
+        </div>
+        <div class="result-stars" id="res-stars">⭐⭐⭐</div>
+        <h3 id="res-headline" style="color:var(--navy); font-size:20px;">Kerja Teliti!</h3>
+        <p id="res-sub" style="font-size:13.5px; color:var(--muted); margin-top:4px;"></p>
+
+        <div class="result-stats-box">
+          <div class="result-stat-row"><span>Skor Inspeksi</span><strong id="res-base-score">0</strong></div>
+          <div class="result-stat-row"><span>Bonus Kecepatan Waktu</span><strong id="res-time-bonus">+0</strong></div>
+          <div class="result-stat-row"><span>Akurasi Hari Ini</span><strong id="res-accuracy">100%</strong></div>
+          <div class="result-stat-row"><span>Sisa Reputasi</span><strong id="res-hearts">❤️❤️❤️</strong></div>
+          <div class="result-stat-row" style="font-size:15px; color:var(--navy);"><strong>Total Skor Hari</strong><strong id="res-total">0</strong></div>
+        </div>
+
+        <div class="key-note-box" id="res-key-note"></div>
+
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="App.retryCurrentDay()">↻ ULANGI</button>
+          <button class="btn btn-navy" onclick="App.closeResultToCalendar()">📅 PETA HARI</button>
+          <button class="btn btn-gold" id="btn-res-next" onclick="App.nextFromResult()">LANJUT HARI BERIKUTNYA ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       PAUSE MODAL OVERLAY
+       ========================================================================= -->
+  <div id="overlay-pause" class="overlay">
+    <div class="modal-box" style="max-width:420px; text-align:center;">
+      <div class="modal-header">
+        <h3>⏸️ Tugas Dijeda</h3>
+        <button class="modal-close" onclick="App.closePause()">✕</button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
+        <p style="color:var(--muted);">Timer sementara dihentikan. Pilih tindakan berikut:</p>
+        <button class="btn btn-navy" onclick="App.closePause()">▶ Lanjutkan Inspeksi</button>
+        <button class="btn btn-gold" onclick="App.pauseToPedoman()">📖 Buka Buku Pedoman Surat</button>
+        <button class="btn btn-outline" onclick="App.retryCurrentDay()">↻ Ulangi Hari Ini</button>
+        <button class="btn btn-wood" onclick="App.quitToCalendar()">📅 Kembali ke Kalender Kerja</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SCENE 10: MODAL BUKU PEDOMAN SURAT (4 TAB — AUTO-PAUSE)
+       ========================================================================= -->
+  <div id="overlay-pedoman" class="overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>📖 Buku Pedoman Tata Naskah &amp; Info Gim</h3>
+        <button class="modal-close" onclick="App.closePedoman()">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="modal-tab-btn active" data-tab="tab-howto" onclick="App.switchTab('tab-howto')">❓ Cara Main</button>
+        <button class="modal-tab-btn" data-tab="tab-pedoman" onclick="App.switchTab('tab-pedoman')">📘 Buku Pedoman</button>
+        <button class="modal-tab-btn" data-tab="tab-cp" onclick="App.switchTab('tab-cp')">🎯 CP &amp; TP</button>
+        <button class="modal-tab-btn" data-tab="tab-ref" onclick="App.switchTab('tab-ref')">📚 Referensi</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- TAB 1: CARA MAIN -->
+        <div id="tab-howto" class="pedoman-pane">
+          <h4 style="color:var(--navy); margin-bottom:10px;">Aturan Bermain REDAKSI KILAT: CEK SURAT!</h4>
+          <ul style="padding-left:20px; display:flex; flex-direction:column; gap:8px;">
+            <li><strong>7 Zona Klik Interaktif:</strong> Setiap lembar surat memiliki 7 bagian yang bisa diklik: <em>Kop Surat, Tanggal, Nomor/Lampiran/Hal, Alamat Tujuan, Salam Pembuka, Isi Surat,</em> dan <em>Salam Penutup/TTD</em>.</li>
+            <li><strong>Mengecap REVISI (Merah):</strong> Kamu <strong>wajib mengklik zona yang salah terlebih dahulu</strong> hingga muncul tanda merah <em>DITANDAI</em>, baru tekan tombol <strong>✕ STEMPEL REVISI</strong>.</li>
+            <li><strong>Mengecap ACC (Hijau):</strong> Jika seluruh 7 bagian surat sudah tepat dan sesuai memo, biarkan surat bersih tanpa tanda merah lalu tekan <strong>✓ STEMPEL ACC</strong>.</li>
+            <li><strong>Nyawa &amp; Skor:</strong> Tiap hari kamu punya <strong>3 Reputasi (❤️❤️❤️)</strong>. Benar = <strong>+100 poin</strong>, benar beruntun ≥ 2 kali = <strong>Bonus Kombo (+50)</strong>, dan di Hari 4 Boss Stage cek benar &lt; 12 detik mendapat bonus <strong>⚡ MATA ELANG (+50)</strong>.</li>
+            <li><strong>Auto-Pause:</strong> Membuka Buku Pedoman atau membaca Catatan Pak Hendra otomatis menghentikan timer sementara.</li>
+          </ul>
+        </div>
+
+        <!-- TAB 2: BUKU PEDOMAN SURAT -->
+        <div id="tab-pedoman" class="pedoman-pane" style="display:none;">
+          <h4 style="color:var(--navy); margin-bottom:6px;">A. 9 Bagian Baku Surat Resmi &amp; Niaga</h4>
+          <p style="font-size:13px; color:var(--text); margin-bottom:12px;">
+            (1) Kop/Kepala Surat, (2) Tanggal Surat, (3) Nomor, Lampiran, dan Hal/Perihal, (4) Alamat Tujuan, (5) Salam Pembuka, (6) Alinea Pembuka &amp; Isi Surat, (7) Alinea Penutup, (8) Salam Penutup, serta (9) Tanda Tangan, Nama Terang &amp; Jabatan (opsional: Tembusan/Inisial).
+          </p>
+
+          <h4 style="color:var(--navy); margin-bottom:4px;">B. Tabel Perbandingan Kaidah EYD V (Salah vs Benar)</h4>
+          <table class="eyd-table">
+            <thead>
+              <tr>
+                <th>Bagian Surat</th>
+                <th>❌ Penulisan Salah</th>
+                <th>✅ Penulisan Benar (EYD V)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tanggal</strong></td>
+                <td class="bad">Malang, 14-10-2026 / 14 Okt 2026</td>
+                <td class="good">14 Oktober 2026 (kota tak perlu diulang jika sudah ada di Kop)</td>
+              </tr>
+              <tr>
+                <td><strong>Lampiran / Hal</strong></td>
+                <td class="bad">Lamp. : 1 lbr.</td>
+                <td class="good">Lampiran : Satu berkas (tidak disingkat &amp; tanpa titik)</td>
+              </tr>
+              <tr>
+                <td><strong>Alamat Tujuan</strong></td>
+                <td class="bad">Kepada Yth. Bapak Direktur PT Maju<br>di Surabaya.</td>
+                <td class="good">Yth. Direktur PT Maju<br>di Surabaya (tanpa "Kepada", tanpa sapaan sebelum jabatan, tanpa titik akhir)</td>
+              </tr>
+              <tr>
+                <td><strong>Salam Penutup</strong></td>
+                <td class="bad">hormat kami.</td>
+                <td class="good">Hormat kami, (kapital awal, diakhiri koma)</td>
+              </tr>
+              <tr>
+                <td><strong>Atas Nama (TTD)</strong></td>
+                <td class="bad">A.N. Direktur</td>
+                <td class="good">a.n. Direktur (huruf kecil dengan titik)</td>
+              </tr>
+              <tr>
+                <td><strong>Kalimat Penutup</strong></td>
+                <td class="bad">Atas perhatiannya diucapkan banyak terima kasih.</td>
+                <td class="good">Atas perhatian Bapak/Ibu, kami ucapkan terima kasih.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4 style="color:var(--navy); margin-bottom:4px;">C. 3 Bentuk Surat Utama &amp; Bahasa Bisnis Efektif</h4>
+          <div class="diagram-grid" id="pedoman-diagrams"></div>
+          <p style="font-size:12.5px; background:#F0FDF4; border:1px solid #86EFAC; padding:10px 12px; border-radius:10px; color:#14532D;">
+            <strong>Kaidah Bahasa Bisnis Efektif:</strong> Gunakan ragam bahasa formal, sopan, objektif, lugas (tidak bertele-tele), hindari kata gaul/kasar, serta sampaikan maksud surat secara jelas.
+          </p>
+        </div>
+
+        <!-- TAB 3: CP & TP -->
+        <div id="tab-cp" class="pedoman-pane" style="display:none;">
+          <div style="background:#F5EFE6; border:1.5px solid var(--border); border-left:5px solid var(--navy); border-radius:12px; padding:14px; margin-bottom:14px;">
+            <strong style="color:var(--navy);">Capaian Pembelajaran (CP) — Dasar-Dasar MPLB Fase E / Kelas X SMK:</strong>
+            <p style="margin-top:6px;">Peserta didik mampu menjelaskan dasar-dasar prosedur penanganan dokumen dan tata naskah korespondensi (surat resmi/niaga), mengidentifikasi kelengkapan bagian surat, serta menerapkan kaidah ejaan dan bentuk surat sesuai standar dunia kerja.</p>
+          </div>
+          <strong style="color:var(--navy);">Tujuan Pembelajaran (TP):</strong>
+          <ol style="padding-left:20px; margin-top:8px; display:flex; flex-direction:column; gap:7px;">
+            <li>Peserta didik mampu mengidentifikasi bagian-bagian wajib surat resmi dan niaga beserta letaknya secara tepat.</li>
+            <li>Peserta didik mampu menyunting kesalahan penulisan tanggal, alamat tujuan, lampiran/hal, dan salam penutup sesuai kaidah EYD V dan standar korespondensi kantor.</li>
+            <li>Peserta didik mampu menganalisis kesesuaian bentuk surat (<em>Full Block, Block, Semi Block</em>) serta efektivitas bahasa bisnis di bawah tekanan batas waktu kerja nyata.</li>
+          </ol>
+        </div>
+
+        <!-- TAB 4: REFERENSI -->
+        <div id="tab-ref" class="pedoman-pane" style="display:none;">
+          <h4 style="color:var(--navy); margin-bottom:10px;">Daftar Referensi &amp; Sumber Belajar</h4>
+          <ol style="padding-left:20px; display:flex; flex-direction:column; gap:10px;">
+            <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2022). <em>Dasar-Dasar Manajemen Perkantoran dan Layanan Bisnis untuk SMK/MAK Kelas X</em>. Jakarta: Pusat Perbukuan Kemendikbudristek.</li>
+            <li>Badan Pengembangan dan Pembinaan Bahasa. (2022). <em>Ejaan Bahasa Indonesia yang Disempurnakan (EYD) Edisi V</em>. Jakarta: Kemendikbudristek.</li>
+            <li>Arsip Nasional Republik Indonesia (ANRI). <em>Pedoman Tata Naskah Dinas dan Pengelolaan Korespondensi Kantor</em>.</li>
+          </ol>
+          <div style="margin-top:16px; padding-top:12px; border-top:1px solid #E2E8F0; font-size:12.5px; color:var(--muted);">
+            Dikembangkan oleh <strong>Ahmad Suud</strong> — SMKS Darul Hikmah Sumbermanjing • Gim Edukasi HTML5 Mandiri.
+          </div>
+        </div>
+      </div>
+
+      <div style="padding:12px 20px; background:var(--cream); border-top:1.5px solid var(--border); display:flex; justify-content:flex-end;">
+        <button class="btn btn-navy btn-sm" onclick="App.closePedoman()">✕ Tutup &amp; Kembali</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       JAVASCRIPT ENGINE (ALL 10 SCENES, 19 LETTER CASES, AUDIO & STATE)
+       ========================================================================= -->
+  <script>
+    /* =========================================================================
+       1. INLINE SVG ART LIBRARY (PAK HENDRA, AVATARS, STYLE MINI DIAGRAMS)
+       ========================================================================= */
+    const Art = {
+      /**
+       * Renders NPC Pak Hendra (Director) in 4 moods: 'happy', 'serious', 'urgent', 'proud'
+       */
+      pakHendra(mood = 'happy') {
+        const mouth =
+          mood === 'serious' || mood === 'urgent'
+            ? '<path d="M43 59 Q50 55 57 59" stroke="#7C2D12" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+            : '<path d="M41 56 Q50 64 59 56" stroke="#7C2D12" stroke-width="2.7" fill="none" stroke-linecap="round"/>';
+        const brows =
+          mood === 'serious'
+            ? '<path d="M35 42 L45 45 M65 42 L55 45" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>'
+            : mood === 'urgent'
+            ? '<path d="M35 44 L44 41 M65 44 L56 41" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>'
+            : '<path d="M36 43 Q41 40 45 43 M55 43 Q59 40 64 43" stroke="#1E293B" stroke-width="2.3" fill="none" stroke-linecap="round"/>';
+        const badge =
+          mood === 'proud'
+            ? '<circle cx="82" cy="76" r="12" fill="#15803D"/><text x="82" y="81" text-anchor="middle" font-size="13">👍</text>'
+            : mood === 'urgent'
+            ? '<circle cx="82" cy="24" r="11" fill="#DC2626"/><text x="82" y="29" text-anchor="middle" font-size="12">⏱️</text>'
+            : '';
+
+        return `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="100" fill="#F5EFE6"/>
+            <!-- Suit & Tie -->
+            <path d="M14 98 Q22 70 50 70 Q78 70 86 98 Z" fill="#1B365D"/>
+            <path d="M39 71 L50 88 L61 71 Z" fill="#FFFFFF"/>
+            <path d="M47 75 L53 75 L52 91 L48 91 Z" fill="#B91C1C"/>
+            <!-- Neck & Head -->
+            <rect x="44" y="63" width="12" height="10" rx="3" fill="#F3C6A5"/>
+            <ellipse cx="50" cy="48" rx="19" ry="21" fill="#FAD4B4"/>
+            <!-- Neat Side-Parted Hair with Subtle Silver -->
+            <path d="M30 45 Q29 20 50 20 Q71 20 70 45 Q64 33 50 32 Q36 33 30 45 Z" fill="#1E293B"/>
+            <path d="M35 28 Q45 23 58 26" stroke="#64748B" stroke-width="2" fill="none"/>
+            <!-- Glasses -->
+            <rect x="35" y="45" width="12" height="8" rx="2.5" fill="none" stroke="#1E293B" stroke-width="2"/>
+            <rect x="53" y="45" width="12" height="8" rx="2.5" fill="none" stroke="#1E293B" stroke-width="2"/>
+            <line x1="47" y1="49" x2="53" y2="49" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="41" cy="49" r="2" fill="#1E293B"/>
+            <circle cx="59" cy="49" r="2" fill="#1E293B"/>
+            <!-- Neat Mustache -->
+            <path d="M43 54 Q50 52 57 54" stroke="#334155" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            ${brows}
+            ${mouth}
+            ${badge}
+          </svg>`;
+      },
+
+      avatar(type = 'male') {
+        if (type === 'female') {
+          return `
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="48" fill="#FEF3C7"/>
+              <path d="M23 62 Q21 19 50 19 Q79 19 77 62 L85 96 L15 96 Z" fill="#78350F"/>
+              <path d="M19 96 Q26 73 50 73 Q74 73 81 96 Z" fill="#1B365D"/>
+              <path d="M42 74 L50 86 L58 74 Z" fill="#FFFFFF"/>
+              <ellipse cx="50" cy="49" rx="18" ry="20" fill="#FDE1C3"/>
+              <circle cx="43" cy="48" r="2.4" fill="#1E293B"/>
+              <circle cx="57" cy="48" r="2.4" fill="#1E293B"/>
+              <path d="M43 57 Q50 62 57 57" stroke="#9A3412" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            </svg>`;
+        }
+        return `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="48" fill="#DBEAFE"/>
+            <path d="M19 96 Q26 72 50 72 Q74 72 81 96 Z" fill="#1B365D"/>
+            <path d="M42 72 L50 86 L58 72 Z" fill="#FFFFFF"/>
+            <path d="M48 77 L52 77 L51 90 L49 90 Z" fill="#F59E0B"/>
+            <ellipse cx="50" cy="48" rx="18" ry="20" fill="#FAD4B4"/>
+            <path d="M31 44 Q32 22 50 22 Q68 22 69 44 Q62 34 50 34 Q38 34 31 44 Z" fill="#1E293B"/>
+            <circle cx="43" cy="48" r="2.4" fill="#1E293B"/>
+            <circle cx="57" cy="48" r="2.4" fill="#1E293B"/>
+            <path d="M43 57 Q50 62 57 57" stroke="#9A3412" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </svg>`;
+      },
+
+      /**
+       * Miniature SVG diagrams for Full Block, Block, and Semi Block Styles
+       */
+      styleDiagram(styleKey) {
+        const isFull = styleKey === 'full-block';
+        const isSemi = styleKey === 'semi-block';
+        const dateX = isFull ? 10 : 54;
+        const ttdX = isFull ? 10 : 52;
+        const pIndent = isSemi ? 18 : 10;
+        const pWidth = isSemi ? 62 : 70;
+
+        return `
+          <svg viewBox="0 0 90 112" width="84" height="104" style="background:#FFFDF9; border:1.5px solid #CBD5E1; border-radius:6px; box-shadow:0 2px 5px rgba(0,0,0,0.06);">
+            <!-- Kop -->
+            <rect x="10" y="7" width="70" height="7" rx="2" fill="#1B365D"/>
+            <line x1="10" y1="17" x2="80" y2="17" stroke="#1B365D" stroke-width="1.5"/>
+            <!-- Tanggal -->
+            <rect x="${dateX}" y="22" width="26" height="4" rx="1.5" fill="#DC2626"/>
+            <!-- Nomor & Alamat -->
+            <rect x="10" y="30" width="32" height="3.5" rx="1" fill="#64748B"/>
+            <rect x="10" y="36" width="28" height="3.5" rx="1" fill="#64748B"/>
+            <rect x="10" y="44" width="36" height="3.5" rx="1" fill="#475569"/>
+            <!-- Isi Paragraf 1 -->
+            <rect x="${pIndent}" y="54" width="${pWidth}" height="3.5" rx="1" fill="#1E293B"/>
+            <rect x="10" y="60" width="70" height="3.5" rx="1" fill="#94A3B8"/>
+            <!-- Isi Paragraf 2 -->
+            <rect x="${pIndent}" y="68" width="${pWidth}" height="3.5" rx="1" fill="#1E293B"/>
+            <rect x="10" y="74" width="60" height="3.5" rx="1" fill="#94A3B8"/>
+            <!-- TTD -->
+            <rect x="${ttdX}" y="86" width="28" height="3.5" rx="1" fill="#15803D"/>
+            <rect x="${ttdX}" y="98" width="28" height="4" rx="1" fill="#15803D"/>
+          </svg>`;
+      }
+    };
+
+    /* =========================================================================
+       2. PROCEDURAL WEB AUDIO API SOUND ENGINE (100% OFFLINE)
+       ========================================================================= */
+    const Sound = {
+      ctx: null,
+      muted: false,
+
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) {}
+      },
+
+      tone(freq, dur, type = 'sine', vol = 0.14, delay = 0) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        } catch (e) {}
+      },
+
+      click() { this.tone(640, 0.06, 'triangle', 0.10); },
+
+      /** Heavy rubber stamp 'thump!' */
+      stampThump() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(165, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.16);
+          gain.gain.setValueAtTime(0.32, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        } catch (e) {}
+      },
+
+      /** Subtle paper slide noise */
+      paperSlide() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const bufSize = Math.floor(this.ctx.sampleRate * 0.14);
+          const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
+          const src = this.ctx.createBufferSource();
+          src.buffer = buf;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1800;
+          const gain = this.ctx.createGain();
+          gain.gain.value = 0.07;
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+          src.start();
+        } catch (e) {}
+      },
+
+      correct() {
+        this.tone(523.25, 0.11, 'triangle', 0.15, 0.06);
+        this.tone(659.25, 0.11, 'triangle', 0.15, 0.14);
+        this.tone(783.99, 0.20, 'triangle', 0.16, 0.22);
+      },
+
+      wrong() {
+        this.tone(250, 0.16, 'sawtooth', 0.08, 0.06);
+        this.tone(185, 0.26, 'sawtooth', 0.08, 0.20);
+      },
+
+      tick() { this.tone(950, 0.045, 'square', 0.055); },
+
+      win() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((n, i) =>
+          this.tone(n, 0.22, 'triangle', 0.16, i * 0.11)
+        );
+      },
+
+      lose() {
+        [392, 349.23, 311.13, 261.63].forEach((n, i) =>
+          this.tone(n, 0.22, 'sawtooth', 0.08, i * 0.13)
+        );
+      },
+
+      fanfare() {
+        const seq = [
+          [523.25, 0.15, 0],
+          [659.25, 0.15, 0.13],
+          [783.99, 0.15, 0.26],
+          [1046.5, 0.35, 0.40],
+          [783.99, 0.15, 0.62],
+          [1046.5, 0.55, 0.78]
+        ];
+        seq.forEach(([f, d, t]) => this.tone(f, d, 'triangle', 0.17, t));
+      },
+
+      toggleMute() {
+        this.muted = !this.muted;
+        document.getElementById('btn-audio-global').textContent = this.muted ? '🔇' : '🔊';
+        if (!this.muted) this.click();
+      }
+    };
+
+    /* =========================================================================
+       3. COMPLETE DATASET: 19 LETTER CASES ACROSS 4 WORK DAYS
+       ========================================================================= */
+    const ZONE_NAMES = {
+      kop: '1. Kop Surat',
+      tanggal: '2. Tanggal Surat',
+      nomor: '3. Nomor / Lampiran / Hal',
+      alamat: '4. Alamat Tujuan',
+      salam: '5. Salam Pembuka',
+      isi: '6. Isi & Penutup Surat',
+      ttd: '7. Salam Penutup & TTD'
+    };
+
+    const DAYS_DATA = {
+      1: {
+        dayNum: 1,
+        title: 'Hari 1: Anatomi & Kelengkapan Surat',
+        timeLimit: 90,
+        keyNote: '<strong>Catatan Kunci Hari 1:</strong> Surat resmi wajib memiliki Nomor & Hal yang jelas, nama kota tidak perlu ditulis ulang di tanggal bila sudah tercantum di Kop Surat, dan bagian tanda tangan wajib mencantumkan nama terang serta jabatan.',
+        memoHtml: `
+          <div class="memo-card">
+            <div class="memo-title"><span>📋 MEMO ATURAN HARI 1</span><span class="badge badge-navy">ANATOMI</span></div>
+            <ul class="memo-list">
+              <li>Pastikan <strong>Nomor, Lampiran, dan Hal</strong> terisi lengkap.</li>
+              <li>Kota pada <strong>Tanggal</strong> tidak boleh diulang jika sudah ada di Kop Surat.</li>
+              <li>Bagian <strong>TTD</strong> wajib memuat nama terang &amp; jabatan penanda tangan.</li>
+              <li>Jika semua 7 bagian lengkap &amp; tepat → cap <strong>ACC</strong>.</li>
+            </ul>
+          </div>`,
+        letters: [
+          {
+            title: 'Surat Undangan Rapat',
+            layoutClass: 'layout-block',
+            tanggal: '10 Oktober 2026',
+            nomorHtml: `<table>
+              <tr><td class="lbl">Nomor</td><td class="col">:</td><td><em style="color:#94A3B8;">(kosong)</em></td></tr>
+              <tr><td class="lbl">Lampiran</td><td class="col">:</td><td>Satu berkas</td></tr>
+              <tr><td class="lbl">Hal</td><td class="col">:</td><td><em style="color:#94A3B8;">(belum diisi)</em></td></tr>
+            </table>`,
+            alamatHtml: 'Yth. Kepala Divisi Pemasaran<br>PT Nusantara Maju<br>di Malang',
+            salam: 'Dengan hormat,',
+            isiHtml: '<p>Sehubungan dengan persiapan evaluasi target penjualan triwulan IV, kami mengharap kehadiran Bapak/Ibu dalam rapat koordinasi yang akan dilaksanakan pada hari Senin, 12 Oktober 2026 pukul 09.00 WIB di Ruang Rapat Utama.</p><p>Atas perhatian dan kehadiran Bapak/Ibu, kami ucapkan terima kasih.</p>',
+            ttdHtml: '<div class="ttd-inner">Hormat kami,<div class="ttd-sign-space">Hendra</div><strong>Hendra Wijaya, S.E.</strong><br>Direktur Utama</div>',
+            expectedAction: 'REVISI',
+            validZones: ['nomor'],
+            explanation: '<strong>Zona 3 (Nomor/Lampiran/Hal)</strong> belum mencantumkan Nomor Surat dan Hal! Surat resmi kantor wajib memiliki nomor registrasi dan perihal yang jelas.'
+          },
+          {
+            title: 'Surat Pengantar Barang',
+            layoutClass: 'layout-block',
+            tanggal: 'Malang, 12 Oktober 2026',
+            nomorHtml: `<table>
+              <tr><td class="lbl">Nomor</td><td class="col">:</td><td>104/NM/X/2026</td></tr>
+              <tr><td class="lbl">Lampiran</td><td class="col">:</td><td>Satu lembar daftar barang</td></tr>
+              <tr><td class="lbl">Hal</td><td class="col">:</td><td>Pengiriman Peralatan Kantor</td></tr>
+            </table>`,
+            alamatHtml: 'Yth. Manajer Operasional PT Cipta Karya<br>Jalan Ahmad Yani No. 25<br>Malang',
+            salam: 'Dengan hormat,',
+            isiHtml: '<p>Bersama surat ini kami kirimkan 10 unit mesin pemindai dokumen sesuai surat pesanan nomor 088/CK/X/2026. Mohon agar berkas tanda terima pengiriman dapat diperiksa dan ditandatangani.</p><p>Atas kerja sama yang baik, kami ucapkan terima kasih.</p>',
+            ttdHtml: '<div class="ttd-inner">Hormat kami,<div class="ttd-sign-space">Hendra</div><strong>Hendra Wijaya, S.E.</strong><br>Direktur Utama</div>',
+            expectedAction: 'REVISI',
+            validZones: ['tanggal'],
+            explanation: '<strong>Zona 2 (Tanggal Surat)</strong> menulis ulang nama kota <em>"Malang,"</em> padahal alamat Kota Malang sudah tercantum pada Kop Surat. Cukup tulis <strong>12 Oktober 2026</strong>.'
+          },
+          {
+            title: 'Surat Tugas Dinas',
+            layoutClass: 'layout-block',
+            tanggal: '13 Oktober 2026',
+            nomorHtml: `<table>
+              <tr><td class="lbl">Nomor</td><td class="col">:</td><td>105/NM/ST/X/2026</td></tr>
+              <tr><td class="lbl">Lampiran</td><td class="col">:</td><td>—</td></tr>
+              <tr><td class="lbl">Hal</td><td class="col">:</td><td>Penugasan Pelatihan Arsip Digital</td></tr>
+            </table>`,
+            alamatHtml: 'Yth. Sdr. Dimas Saputra<br>Staf Administrasi PT Nusantara Maju<br>di Malang',
+            salam: 'Dengan hormat,',
+            isiHtml: '<p>Dengan ini pimpinan menugaskan Saudara untuk mengikuti kegiatan Pelatihan Pengelolaan Arsip Elektronik pada tanggal 15 Oktober 2026 bertempat di Hotel Savana Malang.</p><p>Demikian surat tugas ini dibuat untuk dilaksanakan dengan penuh tanggung jawab.</p>',
+            ttdHtml: '<div class="ttd-inner">Hormat kami,<div class="ttd-sign-space">Hendra</div><div style="border-top:1px solid #334155; width:170px; margin-top:4px;"></div></div>',
+            expectedAction: 'REVISI',
+            validZones: ['ttd'],
+            explanation: '<strong>Zona 7 (TTD)</strong> hanya berisi tanda tangan tanpa nama terang dan jabatan penanda tangan! Surat resmi tidak sah bila identitas penanggung jawabnya kosong.'
+          },
+          {
+            title: 'Surat Pemberitahuan Jadwal',
+            layoutClass: 'layout-block',
+            tanggal: '14 Oktober 2026',
+            nomorHtml: `<table>
+              <tr><td class="lbl">Nomor</td><td class="col">:</td><td>106/NM/PB/X/2026</td></tr>
+              <tr><td class="lbl">Lampiran</td><td class="col">:</td><td>Satu berkas jadwal</td></tr>
+              <tr><td class="lbl">Hal</td><td class="col">:</td><td>Pemberitahuan Jadwal Audit Internal</td></tr>
+            </table>`,
+            alamatHtml: 'Yth. Seluruh Kepala Bagian<br>PT Nusantara Maju<br>di Malang',
+            salam: 'Dengan hormat,',
+            isiHtml: '<p>Kami beritahukan bahwa kegiatan audit internal dokumen perkantoran akan diselenggarakan pada tanggal 20 sampai dengan 22 Oktober 2026. Setiap bagian dimohon menyiapkan berkas arsip sesuai jadwal terlampir.</p><p>Atas perhatian dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.</p>',
+            ttdHtml: '<div class="ttd-inner">Hormat kami,<div class="ttd-sign-space">Hendra</div><strong>Hendra Wijaya, S.E.</strong><br>Direktur Utama</div>',
+            expectedAction: 'ACC',
+            validZones: [],
+            explanation: 'Tepat sekali! Seluruh 7 bagian surat pemberitahuan ini lengkap, tertata rapi, dan memenuhi anatomi surat resmi sehingga layak di-<strong>ACC</strong>.'
+          }
+        ]
+      },
+
+      2: {
+        dayNum: 2,
+        title: 'Hari 2: Detektif EYD, Tanggal & Alamat',
+        timeLimit: 100,
+        keyNote: '<strong>Catatan Kunci Hari 2:</strong> Menurut EYD V, hindari kata "Kepada" sebelum "Yth." serta sapaan "Bapak/Ibu" di depan nama jabatan, tulis bulan dengan huruf lengkap, jangan menyingkat "Lampiran", dan akhiri "Hormat kami," dengan tanda koma.',
+        memoHtml: `
+          <div class="memo-card">
+            <div class="memo-title"><span>🔍 REFERENSI CEPAT EYD V</span><span class="badge badge-wood">HARI 2</span></div>
+            <ul class="memo-list">
+              <li><strong>Tanggal:</strong> Bulan ditulis huruf lengkap (<em>14 Oktober 2026</em>), bukan angka.</li>
+              <li><strong>Alamat:</strong> Langsung <em>Yth. Direktur...</em> (tanpa "Kepada" &amp; tanpa "Bapak" sebelum jabatan).</li>
+              <li><strong>Lampiran:</strong> Tulis utuh <em>Lampiran</em>, bukan <em>Lamp.</em> dan tanpa titik akhir.</li>
+              <li><strong>Salam Penutup:</strong> Kapital di awal &amp; diakhiri koma (<em>Hormat kami,</em>).</li>
+            </ul>
+          </div>`,
+        letters: [
+          {
+            title: 'Surat Penawaran Kerja Sama',
+            layoutClass: 'layout-block',
+            tanggal: '15 Oktober 2026',
+            nomorHtml: `<table>
+              <tr><td class="lbl">Nomor</td><td class="col">:</td><td>110/NM/PN/X/2026</td></tr>
+              <tr><td class="lbl">Lampiran</td><td class="col">:</td><td>Satu berkas katalog</td></tr>
+              <tr><td class="lbl">Hal</td><td class="col">:</td><td>Penawaran Layanan Arsip Digital</td></tr>
+            </table>`,
+            alamatHtml: 'Kepada Yth. Bapak Direktur PT Maju Bersama<br>Jalan Diponegoro No. 45<br>Surabaya',
+            salam: 'Dengan hormat,',
+            isiHtml: '<p>PT Nusantara Maju menawarkan jasa alih media dokumen dan penataan sistem penyimpanan awan (<em>cloud</em>) dengan harga kompetitif sebagaimana tercantum dalam katalog terlampir.</p><p>Besar harapan kami penawaran ini dapat menjadi awal kerja sama yang saling menguntungkan. Atas perhatian Bapak/Ibu, kami ucapkan terima kasih.</p>',
+            ttdHtml: '<div class="ttd-inner">Hormat kami,<div class="ttd-sign-space">Hendra</div><strong>Hendra Wijaya, S.E.</strong><br>Direktur Utama</div>',
+            expectedAction: 'REVISI',
+            validZones: ['alamat'],
+            explanation: '<strong>Zona 4 (Alamat Tujuan)</strong> tidak baku! Kata <em>"Kepada"</em> tidak perlu dipakai bersama <em>"Yth."</em>, dan sapaan <em>"Bapak"</em> tidak digunakan di depan nama jabatan. Seharusnya: <strong>Yth. Direktur PT Maju Bersama</strong>.'
+          },
+          {
+            title: 'Surat Pesanan ATK',
+            layoutClass: 'layout-block',
+            tanggal: '14-10-2026',
+            nomorHtml: `<table>
+              <tr><td class="lbl">Nomor</td><td class="col">:</td><td>111/NM/PS/X/2026</td></tr>
+              <tr><td class="lbl">Lampiran</td><td class="col">:</td><td>—</td></tr>
+              <tr><td class="lbl">Hal</td><td class="col">:</td><td>Pesanan Alat Tulis Kantor</td></tr>
+            </table>`,
+            alamatHtml: 'Yth. Manajer Penjualan Toko Surya ATK<br>Jalan Basuki Rahmat No. 12<br>Malang',
+            salam: 'Dengan hormat,',
+            isiHtml: '<p>Berdasarkan daftar harga yang kami terima, dengan ini kami memesan 25 rim kertas HVS A4 80 gram dan 30 buah ordner arsip berwarna biru. Pembayaran akan dilakukan secara transfer bank setelah barang kami terima.</p><p>Atas perhatian dan layanan cepatnya, kami ucapkan terima kasih.</p>',
+            ttdHtml: '<div class="ttd-inner">Hormat kami,<div class="ttd-sign-space">Hendra</div><strong>Hendra Wijaya, S.E.</strong><br>Direktur Utama</div>',
+            expectedAction: 'REVISI',
+            validZones: ['tanggal'],
+            explanation: '<strong>Zona 2 (Tanggal Surat)</strong> memakai format angka <em>"14-10-2026"</em>! Pada surat resmi dan niaga, nama bulan wajib ditulis lengkap dengan huruf: <strong>14 Oktober 2026</strong>.'
+          },
+          {
+            title: 'Surat Klaim Pengiriman',
+            layoutClass: 'layout-block',
+            tanggal: '16 Oktober 2026',
+            nomorHtml: `<table>
+              <tr><td class="lbl">Nomor</td><td class="col">:</td><td>112/NM/KL/X/2026</td></tr>
+              <tr><td class="lbl">Lamp.</td><td class="col">:</td><td>1 lbr.</td></tr>
+              <tr><td class="lbl">Hal</td><td class="col">:</td><td>Klaim Kekurangan Pengiriman Barang</td></tr>
+            </table>`,
+            alamatHtml: 'Yth. Pimpinan CV Bintang Ekspedisi<br>Jalan Veteran No. 19<br>Malang',
+            salam: 'Dengan hormat,',
+            isiHtml: '<p>Setelah kami periksa kiriman pesanan tanggal 14 Oktober 2026, terdapat kekurangan sebanyak 3 dus kertas HVS dari jumlah yang tertera pada faktur. Mohon kiranya kekurangan tersebut dapat segera dikirimkan.</p><p>Atas kerja sama dan penyelesaiannya, kami ucapkan terima kasih.</p>',
+            ttdHtml: '<div class="ttd-inner">Hormat kami,<div class="ttd-sign-space">Hendra</div><strong>Hendra Wijaya, S.E.</strong><br>Direktur Utama</div>',
+            expectedAction: 'REVISI',
+            validZones: ['nomor'],
+            explanation: '<strong>Zona 3 (Nomor/Lampiran/Hal)</strong> menyingkat <em>"Lamp. : 1 lbr."</em> dan memakai tanda titik! Penulisan baku EYD V adalah <strong>Lampiran : Satu lembar</strong> (utuh tanpa singkatan dan tanpa titik akhir).'
+          },
+          {
+            title: 'Surat Balasan Penawaran',
+            layoutClass: 'layout-block',
+            tanggal: '17 Oktober 2026',
+            nomorHtml: `<table>
+              <tr><td class="lbl">Nomor</td><td class="col">:</td><td>113/NM/BP/X/2026</td></tr>
+              <tr><td class="lbl">Lampiran</td><td class="col">:</td><td>—</td></tr>
+              <tr><td class="lbl">Hal</td><td class="col">:</td><td>Tanggapan Penawaran Perangkat Scanner</td></tr>
+            </table>`,
+            alamatHtml: 'Yth. Direktur PT Sinar Abadi<br>Jalan Raya Darmo No. 70<br>Surabaya',
+            salam: 'Dengan hormat,',
+            isiHtml: '<p>Terima kasih atas surat penawaran perangkat pemindai dokumen yang telah kami terima. Saat ini tim pengadaan kami sedang mempelajari spesifikasi produk dan akan segera menghubungi pihak Anda pada pekan depan.</p><p>Atas perhatian Anda, kami ucapkan terima kasih.</p>',
+            ttdHtml: '<div class="ttd-inner">hormat kami.<div class="ttd-sign-space">Hendra</div><strong>Hendra Wijaya, S.E.</strong><br>Direktur Utama</div>',
+            expectedAction: 'REVISI',
+            validZones: ['ttd'],
+            explanation: '<strong>Zona 7 (Salam Penutup &amp; TTD)</strong> menulis <em>"hormat kami."</em> dengan huruf kecil dan tanda titik! Kaidah baku mensyaratkan kapital di awal dan diakhiri koma: <strong>Hormat kami,</strong>.'
+          },
+          {
+            title: 'Surat Konfirmasi Pembayaran',
+            layoutClass: 'layout-block',
+            tanggal: '18 Oktober 2026',
+            nomorHtml: `<table>
+              <tr><td class="lbl">Nomor</td><td class="col">:</td><td>114/NM/KP/X/2026</td></tr>
+              <tr><td class="lbl">Lampiran</td><td class="col">:</td><td>Satu lembar bukti transfer</td></tr>
+              <tr><td class="lbl">Hal</td><td class="col">:</td><td>Konfirmasi Pelunasan Faktur Nomor 409</td></tr>
+            </table>`,
+            alamatHtml: 'Yth. Kepala Bagian Keuangan PT Karya Mandiri<br>Jalan Merdeka Selatan No. 11<br>Malang',
+            salam: 'Dengan hormat,',
+            isiHtml: '<p>Dengan ini kami sampaikan bahwa pelunasan faktur nomor 409 sebesar Rp7.500.000,00 telah kami transfer melalui Bank Mandiri pada tanggal 18 Oktober 2026. Bukti transfer kami lampirkan bersama surat ini.</p><p>Atas perhatian dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.</p>',
+            ttdHtml: '<div class="ttd-inner">Hormat kami,<div class="ttd-sign-space">Hendra</div><strong>Hendra Wijaya, S.E.</strong><br>Direktur Utama</div>',
+            expectedAction: 'ACC',
+            validZones: [],
+            explanation: 'Sempurna! Tanggal, nomor/lampiran, alamat tujuan, ejaan EYD V, dan salam penutup seluruhnya sudah baku sehingga siap di-<strong>ACC</strong>.'
+          }
+        ]
+      },
+
+      3: {
+        dayNum: 3,
+        title: 'Hari 3: Bentuk Surat & Bahasa Bisnis',
+        timeLimit: 100,
+        keyNote: '<strong>Catatan Kunci Hari 3:</strong> Pada Full Block Style semua bagian rata kiri; Block Style menaruh tanggal & TTD di kanan dengan paragraf rata kiri; Semi Block menaruh tanggal & TTD di kanan dengan paragraf menjorok. Bahasa niaga wajib formal dan santun.',
+        letters: [
+          {
+            title: 'Surat Pemberitahuan Kemitraan',
+            requestedStyle: 'full-block',
+            requestedStyleName: 'Full Block Style (Lurus Penuh)',
+            requestedStyleNote: 'SEMUA bagian (termasuk Tanggal & TTD) wajib rata kiri!',
+            /* Deliberate mismatch: renders as Block Style (tanggal & ttd on the right) */
+            layoutClass: 'layout-block',
+            tanggal: '20 Oktober 2026',
+            nomorHtml: `<table>
+              <tr><td class="lbl">Nomor</td><td class="col">:</td><td>120/NM/KM/X/2026</td></tr>
+              <tr><td class="lbl">Lampiran</td><td class="col">:</td><td>—</td></tr>
+              <tr><td class="lbl">Hal</td><td class="col">:</td><td>Pembaruan Ketentuan Kemitraan</td></tr>
+            </table>`,
+            alamatHtml: 'Yth. Pimpinan CV Jaya Sentosa<br>Jalan Gajayana No. 34<br>Malang',
+            salam: 'Dengan hormat,',
+            isiHtml: '<p>Melalui surat ini kami informasikan bahwa mulai 1 November 2026 seluruh pengiriman berkas tagihan mitra dilaksanakan dalam format PDF melalui portal resmi perusahaan.</p><p>Atas perhatian dan dukungan Bapak/Ibu, kami ucapkan terima kasih.</p>',
+            ttdHtml: '<div class="ttd-inner">Hormat kami,<div class="ttd-sign-space">Hendra</div><strong>Hendra Wijaya, S.E.</strong><br>Direktur Utama</div>',
+            expectedAction: 'REVISI',
+            validZones: ['tanggal', 'ttd'],
+            explanation: 'Memo Direksi meminta <strong>Full Block Style</strong> (semua rata kiri), tetapi <strong>Tanggal (Zona 2)</strong> dan <strong>TTD (Zona 7)</strong> justru ditempatkan di sebelah kanan!'
+          },
+          {
+            title: 'Surat Penagihan Pembayaran',
+            requestedStyle: 'block',
+            requestedStyleName: 'Block Style (Lurus)',
+            requestedStyleNote: 'Tanggal & TTD di kanan, paragraf rata kiri, bahasa niaga santun.',
+            layoutClass: 'layout-block',
+            tanggal: '21 Oktober 2026',
+            nomorHtml: `<table>
+              <tr><td class="lbl">Nomor</td><td class="col">:</td><td>121/NM/TG/X/2026</td></tr>
+              <tr><td class="lbl">Lampiran</td><td class="col">:</td><td>Satu lembar salinan faktur</td></tr>
+              <tr><td class="lbl">Hal</td><td class="col">:</td><td>Pengingat Pembayaran Faktur Jatuh Tempo</td></tr>
+            </table>`,
+            alamatHtml: 'Yth. Bagian Keuangan PT Prima Niaga<br>Jalan Pemuda No. 50<br>Surabaya',
+            salam: 'Dengan hormat,',
+            isiHtml: '<p>Halo bos, tolong tagihannya cepetan dibayar ya biar nggak ribet. Soalnya faktur bulan kemarin sudah lewat tanggal jatuh tempo dan kami butuh dananya sekarang juga.</p><p>Ditunggu transferannya hari ini juga, makasih.</p>',
+            ttdHtml: '<div class="ttd-inner">Hormat kami,<div class="ttd-sign-space">Hendra</div><strong>Hendra Wijaya, S.E.</strong><br>Direktur Utama</div>',
+            expectedAction: 'REVISI',
+            validZones: ['isi'],
+            explanation: '<strong>Zona 6 (Isi Surat)</strong> menggunakan bahasa tidak sopan dan nonbaku! Surat penagihan tetap harus ramah dan profesional, misalnya: <em>"Menurut catatan kami, faktur nomor... telah melewati jatuh tempo. Kami mohon kesediaan Bapak/Ibu untuk segera menyelesaikan pembayarannya."</em>'
+          },
+          {
+            title: 'Surat Perkenalan Produk',
+            requestedStyle: 'semi-block',
+            requestedStyleName: 'Semi Block Style (Setengah Lurus)',
+            requestedStyleNote: 'Tanggal & TTD di kanan, awal paragraf menjorok ke dalam, salam formal.',
+            layoutClass: 'layout-semi-block',
+            tanggal: '22 Oktober 2026',
+            nomorHtml: `<table>
+              <tr><td class="lbl">Nomor</td><td class="col">:</td><td>122/NM/PP/X/2026</td></tr>
+              <tr><td class="lbl">Lampiran</td><td class="col">:</td><td>Satu berkas brosur</td></tr>
+              <tr><td class="lbl">Hal</td><td class="col">:</td><td>Perkenalan Aplikasi Arsip Kantor</td></tr>
+            </table>`,
+            alamatHtml: 'Yth. Kepala Sekolah SMK Bina Bangsa<br>Jalan Pendidikan No. 7<br>Malang',
+            salam: 'Halo Bapak/Ibu yang keren,',
+            isiHtml: '<p>PT Nusantara Maju memperkenalkan layanan sistem pengarsipan digital terbaru yang dirancang untuk mempercepat pengelolaan surat masuk dan surat keluar di lingkungan sekolah.</p><p>Apabila Bapak/Ibu berminat melihat demonstrasi aplikasi, tim kami siap hadir sesuai jadwal yang disepakati. Atas perhatian Bapak/Ibu, kami ucapkan terima kasih.</p>',
+            ttdHtml: '<div class="ttd-inner">Hormat kami,<div class="ttd-sign-space">Hendra</div><strong>Hendra Wijaya, S.E.</strong><br>Direktur Utama</div>',
+            expectedAction: 'REVISI',
+            validZones: ['salam'],
+            explanation: '<strong>Zona 5 (Salam Pembuka)</strong> memakai sapaan santai <em>"Halo Bapak/Ibu yang keren,"</em>! Dalam korespondensi resmi, gunakan salam formal baku seperti <strong>Dengan hormat,</strong>.'
+          },
+          {
+            title: 'Surat Pesanan Perangkat Kantor',
+            requestedStyle: 'block',
+            requestedStyleName: 'Block Style (Lurus)',
+            requestedStyleNote: 'Tanggal & TTD di kanan, paragraf rata kiri, bahasa bisnis lugas.',
+            layoutClass: 'layout-block',
+            tanggal: '23 Oktober 2026',
+            nomorHtml: `<table>
+              <tr><td class="lbl">Nomor</td><td class="col">:</td><td>123/NM/PS/X/2026</td></tr>
+              <tr><td class="lbl">Lampiran</td><td class="col">:</td><td>Satu lembar rincian pesanan</td></tr>
+              <tr><td class="lbl">Hal</td><td class="col">:</td><td>Pesanan Mesin Penghancur Kertas</td></tr>
+            </table>`,
+            alamatHtml: 'Yth. Manajer Penjualan PT Mitra Teknologi<br>Jalan Basuki Rahmat No. 99<br>Surabaya',
+            salam: 'Dengan hormat,',
+            isiHtml: '<p>Berdasarkan surat penawaran Anda tanggal 18 Oktober 2026, dengan ini kami memesan 4 unit mesin penghancur kertas tipe S-200 dengan harga satuan Rp1.850.000,00. Mohon pesanan dikirim paling lambat tanggal 30 Oktober 2026.</p><p>Atas perhatian dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.</p>',
+            ttdHtml: '<div class="ttd-inner">Hormat kami,<div class="ttd-sign-space">Hendra</div><strong>Hendra Wijaya, S.E.</strong><br>Direktur Utama</div>',
+            expectedAction: 'ACC',
+            validZones: [],
+            explanation: 'Mantap! Tata letak sudah tepat memakai <strong>Block Style</strong> sesuai Memo Direksi, serta bahasa niaganya santun, jelas, dan lugas. Layak di-<strong>ACC</strong>!'
+          }
+        ]
+      },
+
+      4: {
+        dayNum: 4,
+        title: 'Hari 4 (BOSS): Audit Kilat Jelang Kurir!',
+        timeLimit: 90,
+        isBoss: true,
+        keyNote: '<strong>Catatan Kunci Boss Stage:</strong> Ketelitian ekstra di dunia kerja mencakup detail halus: tanpa tanda titik di akhir alamat tujuan, penulisan <em>a.n.</em> memakai huruf kecil, konsistensi paragraf Full Block, serta kalimat penutup yang efektif tanpa kata "-nya" yang rancu.',
+        letters: [
+          {
+            title: 'Surat Pengiriman Sampel',
+            bossMemo: 'Bentuk: Block Style • Cek ketelitian EYD V!',
+            layoutClass: 'layout-block',
+            tanggal: '26 Oktober 2026',
+            nomorHtml: `<table>
+              <tr><td class="lbl">Nomor</td><td class="col">:</td><td>130/NM/SP/X/2026</td></tr>
+              <tr><td class="lbl">Lampiran</td><td class="col">:</td><td>Satu paket sampel</td></tr>
+              <tr><td class="lbl">Hal</td><td class="col">:</td><td>Pengiriman Sampel Map Arsip</td></tr>
+            </table>`,
+            alamatHtml: 'Yth. Manajer Pembelian PT Cahaya Abadi<br>Jalan Tunjungan No. 18<br>di Surabaya.',
+            salam: 'Dengan hormat,',
+            isiHtml: '<p>Sesuai permintaan Bapak/Ibu pada pertemuan pekan lalu, bersama ini kami kirimkan satu paket sampel map arsip tahan air untuk bahan pertimbangan pengadaan kantor.</p><p>Atas perhatian Bapak/Ibu, kami ucapkan terima kasih.</p>',
+            ttdHtml: '<div class="ttd-inner">Hormat kami,<div class="ttd-sign-space">Hendra</div><strong>Hendra Wijaya, S.E.</strong><br>Direktur Utama</div>',
+            expectedAction: 'REVISI',
+            validZones: ['alamat'],
+            explanation: 'Jebakan halus di <strong>Zona 4 (Alamat Tujuan)</strong>! Penulisan alamat surat <em>"di Surabaya."</em> tidak boleh diakhiri tanda titik.'
+          },
+          {
+            title: 'Surat Kuasa Pengambilan Dokumen',
+            bossMemo: 'Bentuk: Block Style • Cek penulisan penanda tangan!',
+            layoutClass: 'layout-block',
+            tanggal: '26 Oktober 2026',
+            nomorHtml: `<table>
+              <tr><td class="lbl">Nomor</td><td class="col">:</td><td>131/NM/SK/X/2026</td></tr>
+              <tr><td class="lbl">Lampiran</td><td class="col">:</td><td>—</td></tr>
+              <tr><td class="lbl">Hal</td><td class="col">:</td><td>Pemberitahuan Pengambilan Berkas Kontrak</td></tr>
+            </table>`,
+            alamatHtml: 'Yth. Kepala Cabang Bank Nusantara<br>Jalan Kawi No. 10<br>di Malang',
+            salam: 'Dengan hormat,',
+            isiHtml: '<p>Dengan ini kami beritahukan bahwa pengambilan salinan berkas perjanjian kredit akan diwakili oleh Sdr. Bagas Pratama selaku staf keuangan kami pada tanggal 27 Oktober 2026.</p><p>Atas bantuan dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.</p>',
+            ttdHtml: '<div class="ttd-inner">Hormat kami,<br>A.N. Direktur Utama<div class="ttd-sign-space">Rina</div><strong>Rina Kartika, S.M.</strong><br>Manajer Administrasi</div>',
+            expectedAction: 'REVISI',
+            validZones: ['ttd'],
+            explanation: 'Jebakan halus di <strong>Zona 7 (TTD)</strong>! Singkatan atas nama tidak ditulis kapital <em>"A.N."</em>, melainkan huruf kecil bertitik: <strong>a.n. Direktur Utama</strong>.'
+          },
+          {
+            title: 'Surat Edaran Standar Arsip',
+            bossMemo: 'WAJIB: Full Block Style (Lurus Penuh)!',
+            requestedStyle: 'full-block',
+            /* Deliberate error: everything left, EXCEPT paragraphs in isi are indented */
+            layoutClass: 'layout-full-block-bad-indent',
+            tanggal: '26 Oktober 2026',
+            nomorHtml: `<table>
+              <tr><td class="lbl">Nomor</td><td class="col">:</td><td>132/NM/SE/X/2026</td></tr>
+              <tr><td class="lbl">Lampiran</td><td class="col">:</td><td>—</td></tr>
+              <tr><td class="lbl">Hal</td><td class="col">:</td><td>Standar Penamaan File PDF Kantor</td></tr>
+            </table>`,
+            alamatHtml: 'Yth. Seluruh Staf Administrasi<br>PT Nusantara Maju<br>di Malang',
+            salam: 'Dengan hormat,',
+            isiHtml: '<p>Mulai tanggal 1 November 2026 seluruh hasil pindaian dokumen wajib disimpan dengan format penamaan YYYY-MM_Jenis-Dokumen_Instansi.pdf di Google Drive perusahaan.</p><p>Demikian pemberitahuan ini disampaikan agar dilaksanakan dengan tertib. Atas perhatian Saudara, kami ucapkan terima kasih.</p>',
+            ttdHtml: '<div class="ttd-inner">Hormat kami,<div class="ttd-sign-space">Hendra</div><strong>Hendra Wijaya, S.E.</strong><br>Direktur Utama</div>',
+            expectedAction: 'REVISI',
+            validZones: ['isi'],
+            explanation: 'Memo meminta <strong>Full Block Style</strong> (lurus penuh rata kiri), tetapi paragraf pada <strong>Zona 6 (Isi Surat)</strong> masih menjorok ke dalam (<em>indented</em>)!'
+          },
+          {
+            title: 'Surat Penawaran Layanan Pelatihan',
+            bossMemo: 'Bentuk: Block Style • Periksa semua bagian!',
+            layoutClass: 'layout-block',
+            tanggal: '26 Oktober 2026',
+            nomorHtml: `<table>
+              <tr><td class="lbl">Nomor</td><td class="col">:</td><td>133/NM/PN/X/2026</td></tr>
+              <tr><td class="lbl">Lampiran</td><td class="col">:</td><td>Satu berkas proposal</td></tr>
+              <tr><td class="lbl">Hal</td><td class="col">:</td><td>Penawaran Pelatihan Tata Naskah Digital</td></tr>
+            </table>`,
+            alamatHtml: 'Yth. Kepala Bagian SDM PT Karya Utama<br>Jalan Pemuda No. 41<br>di Surabaya',
+            salam: 'Dengan hormat,',
+            isiHtml: '<p>Kami menawarkan program pelatihan penyusunan surat resmi dan manajemen arsip elektronik bagi staf administrasi perusahaan Anda. Rincian materi dan biaya pelatihan tercantum pada proposal terlampir.</p><p>Atas perhatian Bapak/Ibu, kami ucapkan terima kasih.</p>',
+            ttdHtml: '<div class="ttd-inner">Hormat kami,<div class="ttd-sign-space">Hendra</div><strong>Hendra Wijaya, S.E.</strong><br>Direktur Utama</div>',
+            expectedAction: 'ACC',
+            validZones: [],
+            explanation: 'Mata elang! Surat penawaran ini bersih dari kesalahan struktur, EYD V, maupun bentuk Block Style. Tepat di-<strong>ACC</strong>!'
+          },
+          {
+            title: 'Surat Permohonan Narasumber',
+            bossMemo: 'Bentuk: Block Style • Perhatikan efektivitas kalimat!',
+            layoutClass: 'layout-block',
+            tanggal: '26 Oktober 2026',
+            nomorHtml: `<table>
+              <tr><td class="lbl">Nomor</td><td class="col">:</td><td>134/NM/PM/X/2026</td></tr>
+              <tr><td class="lbl">Lampiran</td><td class="col">:</td><td>Satu berkas susunan acara</td></tr>
+              <tr><td class="lbl">Hal</td><td class="col">:</td><td>Permohonan Menjadi Narasumber Seminar</td></tr>
+            </table>`,
+            alamatHtml: 'Yth. Ketua Asosiasi Sekretaris Indonesia Cabang Malang<br>Jalan Ijen No. 22<br>di Malang',
+            salam: 'Dengan hormat,',
+            isiHtml: '<p>Dalam rangka meningkatkan kompetensi korespondensi staf perkantoran, kami bermaksud mengundang Ibu menjadi narasumber seminar pada tanggal 5 November 2026 pukul 09.00 WIB.</p><p>Demikian surat ini kami sampaikan, atas perhatiannya diucapkan banyak terima kasih.</p>',
+            ttdHtml: '<div class="ttd-inner">Hormat kami,<div class="ttd-sign-space">Hendra</div><strong>Hendra Wijaya, S.E.</strong><br>Direktur Utama</div>',
+            expectedAction: 'REVISI',
+            validZones: ['isi'],
+            explanation: '<strong>Zona 6 (Isi &amp; Penutup)</strong> mengandung kalimat penutup tidak efektif/rancu: <em>"atas perhatiannya diucapkan banyak terima kasih"</em>. Seharusnya: <strong>"Atas perhatian Ibu, kami ucapkan terima kasih."</strong>'
+          },
+          {
+            title: 'Surat Undangan Rapat Kerja',
+            bossMemo: 'Bentuk: Block Style • Surat terakhir sebelum kurir berangkat!',
+            layoutClass: 'layout-block',
+            tanggal: '26 Oktober 2026',
+            nomorHtml: `<table>
+              <tr><td class="lbl">Nomor</td><td class="col">:</td><td>135/NM/UD/X/2026</td></tr>
+              <tr><td class="lbl">Lampiran</td><td class="col">:</td><td>Satu berkas agenda rapat</td></tr>
+              <tr><td class="lbl">Hal</td><td class="col">:</td><td>Undangan Rapat Kerja Akhir Tahun</td></tr>
+            </table>`,
+            alamatHtml: 'Yth. Manajer Cabang PT Nusantara Maju<br>Jalan Ahmad Yani No. 105<br>di Surabaya',
+            salam: 'Dengan hormat,',
+            isiHtml: '<p>Kami mengharap kehadiran Bapak/Ibu pada Rapat Kerja Akhir Tahun yang akan diselenggarakan pada hari Rabu, 4 November 2026 pukul 08.30 WIB di Ruang Rapat Direksi PT Nusantara Maju Malang.</p><p>Atas perhatian dan kehadiran Bapak/Ibu, kami ucapkan terima kasih.</p>',
+            ttdHtml: '<div class="ttd-inner">Hormat kami,<div class="ttd-sign-space">Hendra</div><strong>Hendra Wijaya, S.E.</strong><br>Direktur Utama</div>',
+            expectedAction: 'ACC',
+            validZones: [],
+            explanation: 'Luar biasa! Surat undangan terakhir ini telah memenuhi seluruh standar tata naskah dan EYD V. Resmi di-<strong>ACC</strong> sebelum kurir berangkat!'
+          }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       4. APPLICATION STATE & NAVIGATION CONTROLLER
+       ========================================================================= */
+    const App = {
+      STORAGE_KEY: 'redaksi_kilat_highscore_v1',
+      state: {
+        playerName: 'Inspektor Magang',
+        avatar: 'male',
+        teacherMode: false,
+        unlockedDay: 1,
+        dayScores: { 1: 0, 2: 0, 3: 0, 4: 0 },
+        dayStars: { 1: 0, 2: 0, 3: 0, 4: 0 },
+        dayStats: {
+          1: { correct: 0, total: 0 },
+          2: { correct: 0, total: 0 },
+          3: { correct: 0, total: 0 },
+          4: { correct: 0, total: 0 }
+        },
+        highScore: 0,
+        currentDay: null,
+        paused: false
+      },
+
+      init() {
+        // Load persisted high score safely
+        try {
+          const saved = parseInt(localStorage.getItem(this.STORAGE_KEY) || '0', 10);
+          if (!isNaN(saved) && saved > 0) this.state.highScore = saved;
+        } catch (e) {}
+
+        // Inject static SVG art
+        document.getElementById('avatar-preview-male').innerHTML = Art.avatar('male');
+        document.getElementById('avatar-preview-female').innerHTML = Art.avatar('female');
+        document.getElementById('live-id-photo').innerHTML = Art.avatar('male');
+        document.getElementById('briefing-hendra-portrait').innerHTML = Art.pakHendra('happy');
+        document.getElementById('victory-hendra-mini').innerHTML = Art.pakHendra('proud');
+
+        // Populate 3 SVG diagrams inside Pedoman Tab 2
+        document.getElementById('pedoman-diagrams').innerHTML = `
+          <div class="diagram-card">
+            ${Art.styleDiagram('full-block')}
+            <h5>Full Block Style</h5>
+            <p>Semua bagian rata kiri (tanggal, isi, TTD).</p>
+          </div>
+          <div class="diagram-card">
+            ${Art.styleDiagram('block')}
+            <h5>Block Style</h5>
+            <p>Tanggal &amp; TTD kanan; paragraf rata kiri.</p>
+          </div>
+          <div class="diagram-card">
+            ${Art.styleDiagram('semi-block')}
+            <h5>Semi Block Style</h5>
+            <p>Tanggal &amp; TTD kanan; awal paragraf menjorok.</p>
+          </div>`;
+
+        // Live name update for ID Card & Briefing dialog
+        const inputEl = document.getElementById('input-player-name');
+        inputEl.addEventListener('input', () => {
+          const val = inputEl.value.trim() || 'Inspektor Magang';
+          document.getElementById('live-id-name').textContent = val;
+          document.getElementById('briefing-name-preview').textContent = val;
+        });
+
+        // Global buttons
+        document.getElementById('btn-audio-global').addEventListener('click', () => Sound.toggleMute());
+        document.getElementById('btn-fullscreen').addEventListener('click', () => this.toggleFullscreen());
+
+        this.updateHighScoreUI();
+        this.updateCalendarUI();
+      },
+
+      toastTimer: null,
+      showToast(msg) {
+        const box = document.getElementById('toast-box');
+        box.innerHTML = msg;
+        box.classList.add('show');
+        clearTimeout(this.toastTimer);
+        this.toastTimer = setTimeout(() => box.classList.remove('show'), 2800);
+      },
+
+      toggleFullscreen() {
+        Sound.click();
+        try {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+          else document.exitFullscreen();
+        } catch (e) {}
+      },
+
+      updateHighScoreUI() {
+        const pill = document.getElementById('title-highscore-pill');
+        if (this.state.highScore > 0) {
+          pill.style.display = 'inline-block';
+          pill.textContent = `🏆 Rekor Tertinggi: ${this.state.highScore}`;
+        } else {
+          pill.style.display = 'none';
+        }
+      },
+
+      saveHighScore(totalScore) {
+        if (totalScore > this.state.highScore) {
+          this.state.highScore = totalScore;
+          try {
+            localStorage.setItem(this.STORAGE_KEY, String(totalScore));
+          } catch (e) {}
+          this.updateHighScoreUI();
+        }
+      },
+
+      goToScene(sceneId) {
+        Sound.click();
+        Desk.stopTimer();
+        document.querySelectorAll('.scene').forEach((s) => s.classList.remove('active'));
+        const el = document.getElementById(sceneId);
+        if (el) el.classList.add('active');
+        if (sceneId === 'scene-calendar') this.updateCalendarUI();
+      },
+
+      selectAvatar(type) {
+        Sound.click();
+        this.state.avatar = type;
+        document.getElementById('opt-avatar-male').classList.toggle('selected', type === 'male');
+        document.getElementById('opt-avatar-female').classList.toggle('selected', type === 'female');
+        document.getElementById('live-id-photo').innerHTML = Art.avatar(type);
+      },
+
+      confirmBriefing() {
+        const val = document.getElementById('input-player-name').value.trim();
+        this.state.playerName = val || 'Inspektor Magang';
+        this.goToScene('scene-calendar');
+      },
+
+      toggleTeacherMode(enabled) {
+        Sound.click();
+        this.state.teacherMode = enabled;
+        this.updateCalendarUI();
+        this.showToast(enabled ? '🎓 Mode Bebas Guru aktif: Semua Hari 1–4 terbuka!' : 'Mode normal aktif.');
+      },
+
+      updateCalendarUI() {
+        document.getElementById('cal-player-name').textContent = this.state.playerName;
+        document.getElementById('cal-player-avatar').innerHTML = Art.avatar(this.state.avatar);
+
+        const totalScore = Object.values(this.state.dayScores).reduce((a, b) => a + b, 0);
+        const totalStars = Object.values(this.state.dayStars).reduce((a, b) => a + b, 0);
+        document.getElementById('cal-total-score').textContent = totalScore;
+        document.getElementById('cal-total-stars').textContent = `${totalStars}/12`;
+
+        for (let d = 1; d <= 4; d++) {
+          const card = document.getElementById(`day-card-${d}`);
+          const starsEl = document.getElementById(`day-stars-${d}`);
+          const btnEl = document.getElementById(`day-btn-${d}`);
+          const unlocked = this.state.teacherMode || d <= this.state.unlockedDay;
+          const stars = this.state.dayStars[d];
+
+          card.classList.remove('unlocked', 'locked', 'completed');
+          if (stars > 0) card.classList.add('unlocked', 'completed');
+          else if (unlocked) card.classList.add('unlocked');
+          else card.classList.add('locked');
+
+          starsEl.textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+          if (!unlocked) {
+            btnEl.textContent = '🔒 Terkunci';
+            btnEl.disabled = true;
+          } else if (stars > 0) {
+            btnEl.textContent = '↻ Ulangi Hari';
+            btnEl.disabled = false;
+          } else {
+            btnEl.textContent = d === 4 ? '🔥 Mulai Boss!' : `▶ Mulai Hari ${d}`;
+            btnEl.disabled = false;
+          }
+        }
+
+        document.getElementById('btn-cal-cert').style.display = this.state.dayStars[4] > 0 ? 'inline-flex' : 'none';
+      },
+
+      startDay(dayNum) {
+        const unlocked = this.state.teacherMode || dayNum <= this.state.unlockedDay;
+        if (!unlocked) {
+          Sound.wrong();
+          this.showToast('🔒 Selesaikan hari sebelumnya dulu (atau aktifkan Mode Bebas Guru).');
+          return;
+        }
+        this.state.currentDay = dayNum;
+        document.getElementById('overlay-result').classList.remove('active');
+        document.getElementById('overlay-pause').classList.remove('active');
+        document.getElementById('overlay-note').classList.remove('active');
+        Desk.startDay(dayNum);
+      },
+
+      /* --- Scene 8: Show Daily Summary / Fail Modal --- */
+      showDayResult(won, failReason = '') {
+        Desk.stopTimer();
+        const d = this.state.currentDay;
+        const cfg = DAYS_DATA[d];
+        const accPct = Desk.attempts > 0 ? Math.round((Desk.correctCount / Desk.attempts) * 100) : 0;
+        const timeBonus = won ? Desk.timeLeft * 5 : 0;
+        const totalDayScore = Desk.score + timeBonus;
+
+        let stars = 0;
+        if (won) {
+          if (Desk.hearts === 3 && accPct >= 85) stars = 3;
+          else if (Desk.hearts >= 2) stars = 2;
+          else stars = 1;
+
+          if (totalDayScore > this.state.dayScores[d]) this.state.dayScores[d] = totalDayScore;
+          if (stars > this.state.dayStars[d]) this.state.dayStars[d] = stars;
+          this.state.dayStats[d] = { correct: Desk.correctCount, total: Desk.attempts };
+          if (d >= this.state.unlockedDay && d < 4) this.state.unlockedDay = d + 1;
+
+          const overallScore = Object.values(this.state.dayScores).reduce((a, b) => a + b, 0);
+          this.saveHighScore(overallScore);
+          Sound.win();
+        } else {
+          Sound.lose();
+        }
+
+        document.getElementById('res-header-title').textContent = won ? `HARI ${d} TUNTAS!` : `HARI ${d} GAGAL`;
+        document.getElementById('res-day-badge').textContent = d === 4 ? 'BOSS STAGE' : `HARI ${d}`;
+        document.getElementById('res-hendra-portrait').innerHTML = Art.pakHendra(won ? 'proud' : 'serious');
+        document.getElementById('res-stars').innerHTML = won
+          ? Array.from({ length: 3 }, (_, i) =>
+              `<span class="star-pop" style="animation-delay:${i * 0.13}s">${i < stars ? '⭐' : '☆'}</span>`
+            ).join('')
+          : '☆☆☆';
+        document.getElementById('res-headline').textContent = won
+          ? `Kerja Teliti, ${this.state.playerName}!`
+          : 'Waduh, Surat Cacat Terlanjur Lolos!';
+        document.getElementById('res-sub').textContent = won
+          ? `Seluruh ${cfg.letters.length} surat pada ${cfg.title} berhasil diperiksa.`
+          : failReason;
+
+        document.getElementById('res-base-score').textContent = Desk.score;
+        document.getElementById('res-time-bonus').textContent = `+${timeBonus}`;
+        document.getElementById('res-accuracy').textContent = `${accPct}%`;
+        document.getElementById('res-hearts').textContent =
+          '❤️'.repeat(Desk.hearts) + '🖤'.repeat(3 - Desk.hearts);
+        document.getElementById('res-total').textContent = totalDayScore;
+        document.getElementById('res-key-note').innerHTML = cfg.keyNote;
+
+        const nextBtn = document.getElementById('btn-res-next');
+        if (won) {
+          nextBtn.style.display = 'inline-flex';
+          nextBtn.textContent = d === 4 ? 'LIHAT SERTIFIKAT 🏆' : 'LANJUT HARI BERIKUTNYA ▶';
+        } else {
+          nextBtn.style.display = 'none';
+        }
+
+        document.getElementById('overlay-result').classList.add('active');
+      },
+
+      retryCurrentDay() {
+        document.getElementById('overlay-result').classList.remove('active');
+        document.getElementById('overlay-pause').classList.remove('active');
+        this.startDay(this.state.currentDay);
+      },
+
+      closeResultToCalendar() {
+        document.getElementById('overlay-result').classList.remove('active');
+        this.goToScene('scene-calendar');
+      },
+
+      nextFromResult() {
+        document.getElementById('overlay-result').classList.remove('active');
+        if (this.state.currentDay < 4) this.startDay(this.state.currentDay + 1);
+        else this.showVictory();
+      },
+
+      /* --- Scene 9: Victory & Certificate --- */
+      showVictory() {
+        this.goToScene('scene-victory');
+        Sound.fanfare();
+
+        const totalScore = Object.values(this.state.dayScores).reduce((a, b) => a + b, 0);
+        const totalStars = Object.values(this.state.dayStars).reduce((a, b) => a + b, 0);
+        const stats = Object.values(this.state.dayStats);
+        const sumCorrect = stats.reduce((a, s) => a + s.correct, 0);
+        const sumTotal = stats.reduce((a, s) => a + s.total, 0);
+        const accPct = sumTotal > 0 ? Math.round((sumCorrect / sumTotal) * 100) : 100;
+        const starPct = Math.round((totalStars / 12) * 100);
+
+        this.saveHighScore(totalScore);
+
+        let rank = 'B-RANK • STAF MAGANG';
+        if (starPct >= 85 && accPct >= 80) rank = 'S-RANK • REDAKTUR UTAMA 🏆';
+        else if (starPct >= 65) rank = 'A-RANK • STAF REDAKSI TELITI ⭐';
+
+        const today = new Date().toLocaleDateString('id-ID', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+
+        document.getElementById('cert-rank-ribbon').textContent = rank;
+        document.getElementById('cert-player-name').textContent = this.state.playerName;
+        document.getElementById('cert-score').textContent = totalScore;
+        document.getElementById('cert-accuracy').textContent = `${accPct}%`;
+        document.getElementById('cert-stars').textContent = `${totalStars} / 12 ⭐`;
+        document.getElementById('cert-date').textContent = today;
+        document.getElementById('victory-quote').textContent =
+          `"Luar biasa, ${this.state.playerName}! Berkat ketelitianmu, seluruh surat PT Nusantara Maju rapi, baku, dan siap dikirim tepat waktu!"`;
+
+        Confetti.launch();
+      },
+
+      resetAllProgress() {
+        Sound.click();
+        this.state.unlockedDay = 1;
+        this.state.dayScores = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        this.state.dayStars = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        this.state.dayStats = {
+          1: { correct: 0, total: 0 },
+          2: { correct: 0, total: 0 },
+          3: { correct: 0, total: 0 },
+          4: { correct: 0, total: 0 }
+        };
+        this.goToScene('scene-title');
+      },
+
+      /* --- Pause & Scene 10 Pedoman Modal (Auto-Pause) --- */
+      openPause() {
+        Sound.click();
+        this.state.paused = true;
+        document.getElementById('overlay-pause').classList.add('active');
+      },
+      closePause() {
+        Sound.click();
+        document.getElementById('overlay-pause').classList.remove('active');
+        this.state.paused = false;
+      },
+      pauseToPedoman() {
+        document.getElementById('overlay-pause').classList.remove('active');
+        this.openPedoman('tab-pedoman');
+      },
+      quitToCalendar() {
+        document.getElementById('overlay-pause').classList.remove('active');
+        this.state.paused = false;
+        this.goToScene('scene-calendar');
+      },
+
+      openPedoman(tabId = 'tab-pedoman') {
+        Sound.click();
+        this.state.paused = true;
+        this.switchTab(tabId);
+        document.getElementById('overlay-pedoman').classList.add('active');
+      },
+      closePedoman() {
+        Sound.click();
+        document.getElementById('overlay-pedoman').classList.remove('active');
+        // Resume timer only if Feedback Note isn't open
+        if (!document.getElementById('overlay-note').classList.contains('active')) {
+          this.state.paused = false;
+        }
+      },
+      switchTab(tabId) {
+        document.querySelectorAll('.pedoman-pane').forEach((p) => (p.style.display = 'none'));
+        document.querySelectorAll('.modal-tab-btn').forEach((b) => b.classList.remove('active'));
+        const pane = document.getElementById(tabId);
+        if (pane) pane.style.display = 'block';
+        const btn = document.querySelector(`.modal-tab-btn[data-tab="${tabId}"]`);
+        if (btn) btn.classList.add('active');
+      }
+    };
+
+    /* =========================================================================
+       5. INSPECTION DESK GAMEPLAY ENGINE (SCENES 4–7)
+       ========================================================================= */
+    const Desk = {
+      dayNum: 1,
+      letterIdx: 0,
+      selectedZone: null,
+      hearts: 3,
+      score: 0,
+      streak: 0,
+      timeLeft: 90,
+      totalTime: 90,
+      timerId: null,
+      attempts: 0,
+      correctCount: 0,
+      letterStartMs: 0,
+      locked: false,
+
+      startDay(dayNum) {
+        const cfg = DAYS_DATA[dayNum];
+        this.dayNum = dayNum;
+        this.letterIdx = 0;
+        this.selectedZone = null;
+        this.hearts = 3;
+        this.score = 0;
+        this.streak = 0;
+        this.timeLeft = cfg.timeLimit;
+        this.totalTime = cfg.timeLimit;
+        this.attempts = 0;
+        this.correctCount = 0;
+        this.locked = false;
+        App.state.paused = false;
+
+        App.goToScene('scene-desk');
+        document.getElementById('scene-desk').classList.toggle('boss-mode', Boolean(cfg.isBoss));
+        document.getElementById('hud-avatar').innerHTML = Art.avatar(App.state.avatar);
+        document.getElementById('hud-name').textContent = App.state.playerName;
+
+        this.loadLetter();
+        this.startTimer();
+      },
+
+      startTimer() {
+        this.stopTimer();
+        this.renderHud();
+        this.timerId = setInterval(() => {
+          if (App.state.paused) {
+            this.letterStartMs += 1000;
+            return;
+          }
+          this.timeLeft = Math.max(0, this.timeLeft - 1);
+          this.renderHud();
+          this.updateCourierTruck();
+
+          if (this.timeLeft < 15 && this.timeLeft > 0) {
+            Sound.tick();
+          }
+          if (this.timeLeft <= 0) {
+            this.stopTimer();
+            App.showDayResult(false, 'Waktu habis! Kurir sudah berangkat sebelum seluruh surat selesai diperiksa.');
+          }
+        }, 1000);
+      },
+
+      stopTimer() {
+        if (this.timerId) {
+          clearInterval(this.timerId);
+          this.timerId = null;
+        }
+      },
+
+      renderHud() {
+        const cfg = DAYS_DATA[this.dayNum];
+        document.getElementById('hud-hearts').textContent =
+          '❤️'.repeat(this.hearts) + '🖤'.repeat(3 - this.hearts);
+
+        const m = String(Math.floor(this.timeLeft / 60)).padStart(2, '0');
+        const s = String(this.timeLeft % 60).padStart(2, '0');
+        const timerEl = document.getElementById('hud-timer');
+        timerEl.textContent = `⏱️ ${m}:${s}`;
+        timerEl.classList.toggle('danger', this.timeLeft < 15);
+
+        document.getElementById('hud-letter-count').textContent =
+          `Surat ${Math.min(this.letterIdx + 1, cfg.letters.length)} / ${cfg.letters.length}`;
+        document.getElementById('hud-score').textContent = this.score;
+
+        const comboEl = document.getElementById('hud-combo');
+        if (this.streak >= 2) {
+          comboEl.style.display = 'inline-flex';
+          comboEl.textContent = `🔥 Kombo x${this.streak}`;
+        } else {
+          comboEl.style.display = 'none';
+        }
+      },
+
+      updateCourierTruck() {
+        const fill = document.getElementById('courier-fill');
+        const icon = document.getElementById('courier-truck-icon');
+        if (!fill || !icon) return;
+        const pct = Math.min(100, Math.round(((this.totalTime - this.timeLeft) / this.totalTime) * 100));
+        fill.style.width = `${pct}%`;
+        icon.style.left = `${Math.max(8, Math.min(92, pct))}%`;
+      },
+
+      renderMemo(letter) {
+        const cfg = DAYS_DATA[this.dayNum];
+        const container = document.getElementById('desk-memo-container');
+
+        if (this.dayNum === 3) {
+          container.innerHTML = `
+            <div class="memo-card">
+              <div class="memo-title"><span>📐 MEMO BENTUK SURAT</span><span class="badge badge-navy">HARI 3</span></div>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div style="flex-shrink:0;">${Art.styleDiagram(letter.requestedStyle)}</div>
+                <div>
+                  <div style="font-size:13.5px; font-weight:900; color:var(--navy);">${letter.requestedStyleName}</div>
+                  <p style="font-size:12px; color:#334155; margin-top:4px; line-height:1.45;">${letter.requestedStyleNote}</p>
+                </div>
+              </div>
+            </div>`;
+        } else if (this.dayNum === 4) {
+          container.innerHTML = `
+            <div class="courier-track">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:800;">
+                <span>🔥 AUDIT KILAT JELANG KURIR!</span>
+                <span style="color:#86EFAC;">⚡ &lt;12 dtk = +50</span>
+              </div>
+              <div class="courier-road">
+                <div class="courier-fill" id="courier-fill"></div>
+                <div class="courier-truck-icon" id="courier-truck-icon">🚚</div>
+              </div>
+              <div style="margin-top:9px; font-size:12.5px; color:#FFFFFF; background:rgba(255,255,255,0.1); padding:7px 10px; border-radius:8px;">
+                <strong>Instruksi Surat Ini:</strong> ${letter.bossMemo}
+              </div>
+            </div>`;
+          this.updateCourierTruck();
+        } else {
+          container.innerHTML = cfg.memoHtml;
+        }
+      },
+
+      loadLetter() {
+        const cfg = DAYS_DATA[this.dayNum];
+        const letter = cfg.letters[this.letterIdx];
+        this.selectedZone = null;
+        this.locked = false;
+        this.letterStartMs = Date.now();
+
+        this.renderMemo(letter);
+        this.renderHud();
+        this.updateSelectionUI();
+
+        // Hide previous stamp
+        const stampEl = document.getElementById('paper-ink-stamp');
+        stampEl.className = 'paper-ink-stamp acc';
+
+        // Populate 7 letter zones
+        const paper = document.getElementById('letter-paper');
+        paper.className = `letter-paper ${letter.layoutClass}`;
+        void paper.offsetWidth;
+        paper.classList.add('slide-in');
+
+        document.getElementById('z-tanggal-content').textContent = letter.tanggal;
+        document.getElementById('z-nomor-content').innerHTML = letter.nomorHtml;
+        document.getElementById('z-alamat-content').innerHTML = letter.alamatHtml;
+        document.getElementById('z-salam-content').textContent = letter.salam;
+        document.getElementById('z-isi-content').innerHTML = letter.isiHtml;
+        document.getElementById('z-ttd-content').innerHTML = letter.ttdHtml;
+
+        document.querySelectorAll('#letter-paper .inspect-zone').forEach((z) => z.classList.remove('marked'));
+        Sound.paperSlide();
+      },
+
+      toggleZone(zoneKey) {
+        if (this.locked) return;
+        Sound.click();
+        if (this.selectedZone === zoneKey) {
+          this.selectedZone = null;
+        } else {
+          this.selectedZone = zoneKey;
+        }
+        document.querySelectorAll('#letter-paper .inspect-zone').forEach((z) => {
+          z.classList.toggle('marked', z.dataset.zone === this.selectedZone);
+        });
+        this.updateSelectionUI();
+      },
+
+      clearSelection() {
+        if (this.locked) return;
+        Sound.click();
+        this.selectedZone = null;
+        document.querySelectorAll('#letter-paper .inspect-zone').forEach((z) => z.classList.remove('marked'));
+        this.updateSelectionUI();
+      },
+
+      updateSelectionUI() {
+        const label = document.getElementById('selected-zone-label');
+        const clearBtn = document.getElementById('btn-clear-mark');
+        if (this.selectedZone) {
+          label.innerHTML = `<span style="color:var(--rev);">✕ ${ZONE_NAMES[this.selectedZone]}</span>`;
+          clearBtn.disabled = false;
+        } else {
+          label.textContent = 'Belum ada bagian ditandai';
+          clearBtn.disabled = true;
+        }
+      },
+
+      /**
+       * Anti-Guess Stamp Evaluation
+       */
+      stamp(action) {
+        if (this.locked) return;
+
+        // Rule 1: REVISI requires a marked zone (NO heart penalty)
+        if (action === 'REVISI' && !this.selectedZone) {
+          Sound.click();
+          App.showToast('⚠️ Klik dulu bagian surat yang salah sebelum mengecap REVISI!');
+          return;
+        }
+
+        // Rule 2: ACC requires no red marks (NO heart penalty)
+        if (action === 'ACC' && this.selectedZone) {
+          Sound.click();
+          App.showToast('⚠️ Hapus tanda merah dulu jika surat ini sudah benar dan siap di-ACC!');
+          return;
+        }
+
+        this.locked = true;
+        App.state.paused = true; // Auto-pause while reading Pak Hendra's note
+        this.attempts += 1;
+
+        const cfg = DAYS_DATA[this.dayNum];
+        const letter = cfg.letters[this.letterIdx];
+        const elapsedSec = (Date.now() - this.letterStartMs) / 1000;
+
+        // Slam Ink Stamp on Paper
+        Sound.stampThump();
+        const stampEl = document.getElementById('paper-ink-stamp');
+        stampEl.textContent = action;
+        stampEl.className = `paper-ink-stamp ${action === 'ACC' ? 'acc' : 'rev'}`;
+        void stampEl.offsetWidth;
+        stampEl.classList.add('slam');
+
+        // Evaluate Correctness
+        let isCorrect = false;
+        if (action === 'ACC' && letter.expectedAction === 'ACC') {
+          isCorrect = true;
+        } else if (action === 'REVISI' && letter.expectedAction === 'REVISI') {
+          isCorrect = letter.validZones.includes(this.selectedZone);
+        }
+
+        let gainedPoints = 0;
+        let eagleBonus = false;
+
+        if (isCorrect) {
+          this.correctCount += 1;
+          this.streak += 1;
+          const comboBonus = this.streak >= 2 ? 50 : 0;
+          eagleBonus = Boolean(cfg.isBoss && elapsedSec < 12);
+          gainedPoints = 100 + comboBonus + (eagleBonus ? 50 : 0);
+          this.score += gainedPoints;
+          Sound.correct();
+        } else {
+          this.streak = 0;
+          this.hearts = Math.max(0, this.hearts - 1);
+          Sound.wrong();
+          const paper = document.getElementById('letter-paper');
+          paper.classList.remove('shake');
+          void paper.offsetWidth;
+          paper.classList.add('shake');
+        }
+
+        this.renderHud();
+
+        // Show Pak Hendra's Note Drawer after stamp lands
+        setTimeout(() => {
+          this.showNote(isCorrect, action, letter, gainedPoints, eagleBonus);
+        }, 360);
+      },
+
+      showNote(isCorrect, action, letter, gainedPoints, eagleBonus) {
+        const card = document.getElementById('note-card');
+        card.className = `note-card ${isCorrect ? 'is-ok' : 'is-bad'}`;
+        document.getElementById('note-hendra-avatar').innerHTML = Art.pakHendra(isCorrect ? 'proud' : 'serious');
+
+        const badge = document.getElementById('note-status-badge');
+        badge.className = `badge ${isCorrect ? 'badge-acc' : 'badge-rev'}`;
+        badge.textContent = isCorrect ? `✓ TEPAT! (+${gainedPoints} POIN)` : '✕ KURANG TEPAT (-1 ❤️)';
+
+        const bonusBadge = document.getElementById('note-bonus-badge');
+        bonusBadge.style.display = eagleBonus ? 'inline-flex' : 'none';
+
+        document.getElementById('note-title').textContent = isCorrect
+          ? `Catatan Pak Hendra — ${letter.title}`
+          : `Koreksi Pak Hendra — ${letter.title}`;
+
+        let bodyHtml = letter.explanation;
+        if (!isCorrect) {
+          if (letter.expectedAction === 'ACC') {
+            bodyHtml = `Surat ini sebenarnya sudah benar dan seharusnya di-<strong>ACC</strong>. ${letter.explanation}`;
+          } else if (action === 'ACC') {
+            bodyHtml = `Surat ini masih cacat dan seharusnya di-<strong>REVISI</strong>! ${letter.explanation}`;
+          } else {
+            bodyHtml = `Pilihan zona tanda merahmu belum tepat (kamu menandai <em>${ZONE_NAMES[this.selectedZone]}</em>). ${letter.explanation}`;
+          }
+        }
+        document.getElementById('note-body').innerHTML = bodyHtml;
+
+        const cfg = DAYS_DATA[this.dayNum];
+        const nextBtn = document.getElementById('btn-note-next');
+        if (this.hearts <= 0) {
+          nextBtn.textContent = 'LIHAT EVALUASI →';
+        } else if (this.letterIdx + 1 >= cfg.letters.length) {
+          nextBtn.textContent = 'LIHAT REKAP HARI →';
+        } else {
+          nextBtn.textContent = 'SURAT BERIKUTNYA →';
+        }
+
+        document.getElementById('overlay-note').classList.add('active');
+      },
+
+      nextAfterNote() {
+        Sound.click();
+        document.getElementById('overlay-note').classList.remove('active');
+
+        if (this.hearts <= 0) {
+          App.showDayResult(false, 'Reputasi habis (0 ❤️)! Buka Buku Pedoman Surat lalu perbaiki ketelitianmu.');
+          return;
+        }
+
+        const cfg = DAYS_DATA[this.dayNum];
+        this.letterIdx += 1;
+        if (this.letterIdx >= cfg.letters.length) {
+          App.showDayResult(true);
+        } else {
+          App.state.paused = false;
+          this.loadLetter();
+        }
+      }
+    };
+
+    /* =========================================================================
+       6. CONFETTI CANVAS ANIMATION (SCENE 9 VICTORY)
+       ========================================================================= */
+    const Confetti = {
+      rafId: null,
+      launch() {
+        const canvas = document.getElementById('confetti-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const resize = () => {
+          canvas.width = canvas.offsetWidth || 840;
+          canvas.height = canvas.offsetHeight || 620;
+        };
+        resize();
+
+        const colors = ['#FACC15', '#15803D', '#DC2626', '#3B82F6', '#F97316', '#FFFDF9'];
+        const pieces = Array.from({ length: 85 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -canvas.height,
+          w: 6 + Math.random() * 7,
+          h: 8 + Math.random() * 7,
+          vy: 1.9 + Math.random() * 2.6,
+          vx: (Math.random() - 0.5) * 1.4,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.12,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        if (this.rafId) cancelAnimationFrame(this.rafId);
+        let frames = 0;
+        const loop = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pieces.forEach((p) => {
+            p.y += p.vy;
+            p.x += p.vx;
+            p.rot += p.vrot;
+            if (p.y > canvas.height + 20) {
+              p.y = -15;
+              p.x = Math.random() * canvas.width;
+            }
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          });
+          frames++;
+          if (frames < 400 && document.getElementById('scene-victory').classList.contains('active')) {
+            this.rafId = requestAnimationFrame(loop);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        };
+        loop();
+      }
+    };
+
+    /* =========================================================================
+       7. BOOTSTRAP GAME ON WINDOW LOAD
+       ========================================================================= */
+    window.onload = function () {
+      App.init();
+    };
+  </script>
+</body>
+</html>
